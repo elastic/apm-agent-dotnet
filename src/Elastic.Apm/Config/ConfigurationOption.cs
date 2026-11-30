@@ -28,6 +28,8 @@ namespace Elastic.Apm.Config
 		CentralConfig,
 		/// <inheritdoc cref="IConfigurationReader.CloudProvider"/>
 		CloudProvider,
+		/// <inheritdoc cref="IConfigurationReader.CompressRequestBody"/>
+		CompressRequestBody,
 		/// <inheritdoc cref="IConfigurationReader.DisableMetrics"/>
 		DisableMetrics,
 		/// <inheritdoc cref="IConfigurationReader.Enabled"/>
@@ -170,6 +172,7 @@ namespace Elastic.Apm.Config
 				CaptureHeaders => EnvPrefix + "CAPTURE_HEADERS",
 				CentralConfig => EnvPrefix + "CENTRAL_CONFIG",
 				CloudProvider => EnvPrefix + "CLOUD_PROVIDER",
+				CompressRequestBody => EnvPrefix + "COMPRESS_REQUEST_BODY",
 				DisableMetrics => EnvPrefix + "DISABLE_METRICS",
 				Enabled => EnvPrefix + "ENABLED",
 				OpenTelemetryBridgeEnabled => EnvPrefix + "OPENTELEMETRY_BRIDGE_ENABLED",
@@ -231,6 +234,7 @@ namespace Elastic.Apm.Config
 				CaptureHeaders => KeyPrefix + nameof(CaptureHeaders),
 				CentralConfig => KeyPrefix + nameof(CentralConfig),
 				CloudProvider => KeyPrefix + nameof(CloudProvider),
+				CompressRequestBody => KeyPrefix + nameof(CompressRequestBody),
 				DisableMetrics => KeyPrefix + nameof(DisableMetrics),
 				Enabled => KeyPrefix + nameof(Enabled),
 				OpenTelemetryBridgeEnabled => KeyPrefix + nameof(OpenTelemetryBridgeEnabled),
