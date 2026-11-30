@@ -392,9 +392,7 @@ public class OTelDbSpanTests
 	/// Server, so no target must be attached at all.
 	/// </summary>
 	[Theory]
-	[InlineData(ActivityKind.Client)]
 	[InlineData(ActivityKind.Internal)]
-	[InlineData(ActivityKind.Producer)]
 	[InlineData(ActivityKind.Consumer)]
 	public void UnrecognisedActivityGetsNoServiceTarget(ActivityKind kind)
 	{
@@ -411,5 +409,32 @@ public class OTelDbSpanTests
 
 		payloadSender.WaitForSpans();
 		payloadSender.FirstSpan.Context.Service?.Target.Should().BeNull();
+	}
+
+	/// <summary>
+	/// A client or producer activity is an exit span, and every exit span gets a service target inferred from its span
+	/// type when its attributes give none, the same as a span started through the Elastic API.
+	/// </summary>
+	[Theory]
+	[InlineData(ActivityKind.Client)]
+	[InlineData(ActivityKind.Producer)]
+	public void UnrecognisedExitActivityGetsServiceTargetOfItsType(ActivityKind kind)
+	{
+		var payloadSender = new MockPayloadSender();
+		using (var agent = new ApmAgent(new TestAgentComponents(payloadSender: payloadSender, apmServerInfo: MockApmServerInfo.Version716)))
+		{
+			agent.Tracer.CaptureTransaction("UserTransaction", "request", () =>
+			{
+				var src = new ActivitySource("Test.NoConventions");
+				using (src.StartActivity("operation", kind))
+				{ }
+			});
+		}
+
+		payloadSender.WaitForSpans();
+		var span = payloadSender.FirstSpan;
+		span.Type.Should().Be(ApiConstants.TypeUnknown);
+		span.Context.Service.Target.Type.Should().Be(ApiConstants.TypeUnknown);
+		span.Context.Service.Target.Name.Should().BeNull();
 	}
 }

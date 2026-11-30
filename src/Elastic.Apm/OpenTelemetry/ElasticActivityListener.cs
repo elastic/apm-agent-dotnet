@@ -570,16 +570,22 @@ namespace Elastic.Apm.OpenTelemetry
 				}
 			}
 
+			// A client or producer activity is an outgoing call, so it is an exit span. This has to be decided here, because a
+			// span's exit status is fixed when it starts.
+			var isExitSpan = activity.Kind is ActivityKind.Client or ActivityKind.Producer;
+
 			Span newSpan;
 			if (_tracer.CurrentSpan == null)
 			{
 				newSpan = (_tracer.CurrentTransaction as Transaction)?.StartSpanInternal(activity.DisplayName, "unknown",
-					timestamp: timestamp, id: activity.SpanId.ToString(), links: spanLinks?.Count > 0 ? spanLinks : null, current: activity);
+					timestamp: timestamp, id: activity.SpanId.ToString(), isExitSpan: isExitSpan,
+					links: spanLinks?.Count > 0 ? spanLinks : null, current: activity);
 			}
 			else
 			{
 				newSpan = (_tracer.CurrentSpan as Span)?.StartSpanInternal(activity.DisplayName, "unknown",
-					timestamp: timestamp, id: activity.SpanId.ToString(), links: spanLinks?.Count > 0 ? spanLinks : null, current: activity);
+					timestamp: timestamp, id: activity.SpanId.ToString(), isExitSpan: isExitSpan,
+					links: spanLinks?.Count > 0 ? spanLinks : null, current: activity);
 			}
 
 			if (newSpan == null)
