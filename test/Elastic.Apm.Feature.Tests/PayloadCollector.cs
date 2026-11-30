@@ -9,6 +9,7 @@ using System.IO;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading;
+using Elastic.Apm.Tests.Utilities;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -26,7 +27,7 @@ namespace Elastic.Apm.Feature.Tests
 
 		public void ProcessPayload(HttpRequestMessage requestMessage)
 		{
-			var jObjects = ParseJObjects(requestMessage.Content.ReadAsStringAsync().Result);
+			var jObjects = ParseJObjects(requestMessage.Content.ReadIntakeBodyAsync().Result);
 			var request = new Payload(jObjects, requestMessage.Headers);
 			_payloads.Add(request);
 			_waitHandle.Set();
