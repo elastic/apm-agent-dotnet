@@ -22,6 +22,7 @@ applies_to:
 | [`CaptureHeaders`](/reference/config-http.md#config-capture-headers) | Yes | HTTP, Performance |
 | [`CentralConfig`](/reference/config-core.md#config-central-config) | No | Core |
 | [`CloudProvider`](/reference/config-reporter.md#config-cloud-provider) | No | Reporter |
+| [`CompressRequestBody`](/reference/config-reporter.md#config-compress-request-body) | No | Reporter |
 | [`DisableMetrics`](/reference/config-reporter.md#config-disable-metrics) | No | Reporter |
 | [`Enabled`](/reference/config-core.md#config-enabled) | No | Core |
 | [`OpentelemetryBridgeEnabled`](/reference/config-core.md#config-opentelemetry-bridge-enabled) | No | Core |

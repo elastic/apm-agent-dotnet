@@ -150,6 +150,25 @@ This option has no effect on .NET Core 3.x to .NET 7, which are served by the `n
 ::::
 
 
+## `CompressRequestBody` [config-compress-request-body]
+
+```{applies_to}
+apm_agent_dotnet: ga 1.37
+```
+
+Compresses the event data the agent sends to {{product.apm-server}} with gzip. Event data compresses well, so this considerably reduces the network traffic between the agent and {{product.apm-server}}, for a small CPU cost on the agent's background thread.
+
+Set it to `false` if a proxy or other component between the agent and {{product.apm-server}} cannot handle compressed request bodies.
+
+| Environment variable name | IConfiguration or Web.config key |
+| --- | --- |
+| `ELASTIC_APM_COMPRESS_REQUEST_BODY` | `ElasticApm:CompressRequestBody` |
+
+| Default | Type |
+| --- | --- |
+| `true` | Boolean |
+
+
 ## `FlushInterval` [config-flush-interval]
 
 ```{applies_to}

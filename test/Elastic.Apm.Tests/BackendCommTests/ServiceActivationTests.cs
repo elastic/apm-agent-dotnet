@@ -75,7 +75,7 @@ namespace Elastic.Apm.Tests.BackendCommTests
 				{
 					if (c.Content != null)
 					{
-						var request = await c.Content.ReadAsStringAsync();
+						var request = await c.Content.ReadIntakeBodyAsync();
 						requests.Add(request);
 					}
 					waitHandle.Signal();

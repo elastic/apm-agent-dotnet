@@ -288,6 +288,9 @@ namespace Elastic.Apm.Config
 
 		protected bool ParseCaptureHeaders(ConfigurationKeyValue kv) => ParseBoolOption(kv, DefaultValues.CaptureHeaders, "CaptureHeaders");
 
+		protected bool ParseCompressRequestBody(ConfigurationKeyValue kv) =>
+			ParseBoolOption(kv, DefaultValues.CompressRequestBody, "CompressRequestBody");
+
 		protected LogLevel ParseLogLevel(ConfigurationKeyValue kv)
 		{
 			if (TryParseLogLevel(kv?.Value, out var level))
