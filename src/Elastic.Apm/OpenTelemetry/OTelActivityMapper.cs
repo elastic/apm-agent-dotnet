@@ -396,8 +396,7 @@ namespace Elastic.Apm.OpenTelemetry
 
 			// The intake specification requires span.context.service.target to carry a type or a name. Emitting one with
 			// neither, which happens for any activity whose attributes match none of the branches above, makes APM Server
-			// reject the span. Bridged spans are not exit spans, so the inference in Span.End does not run for them and
-			// leaving the target unset is the correct outcome.
+			// reject the span, so leave it unset. For an exit span, the inference in Span.End then sets one from the span type.
 			if (serviceTargetType != null || serviceTargetName != null)
 				span.Context.Service = new SpanService(new Target(serviceTargetType, serviceTargetName));
 			if (resource != null)
