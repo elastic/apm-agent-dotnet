@@ -6,6 +6,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -67,6 +68,10 @@ namespace Elastic.Apm.Report
 		// that could otherwise exceed the 85 KB LOH threshold and cause long-lived fragmentation.
 		private readonly MemoryStream _serializationBuffer = new(4096);
 
+		// Holds the gzip-compressed request body when CompressRequestBody is enabled; reused like _serializationBuffer.
+		private readonly MemoryStream _compressionBuffer = new(4096);
+		private readonly bool _compressRequestBody;
+
 		private readonly ElasticVersion _brokenActivationMethodVersion;
 		private readonly string _cachedActivationMethod;
 		private readonly bool _isEnabled;
@@ -125,6 +130,7 @@ namespace Elastic.Apm.Report
 				_maxQueueEventCount = configuration.MaxQueueEventCount;
 
 			_flushInterval = configuration.FlushInterval;
+			_compressRequestBody = configuration.CompressRequestBody;
 
 			_logger?.Debug()
 				?.Log(
@@ -133,7 +139,9 @@ namespace Elastic.Apm.Report
 					+ ", FlushInterval: {FlushInterval}"
 					+ ", MaxBatchEventCount: {MaxBatchEventCount}"
 					+ ", MaxQueueEventCount: {MaxQueueEventCount}"
-					, _intakeV2EventsAbsoluteUrl.Sanitize(), _flushInterval.ToHms(), configuration.MaxBatchEventCount, _maxQueueEventCount);
+					+ ", CompressRequestBody: {CompressRequestBody}"
+					, _intakeV2EventsAbsoluteUrl.Sanitize(), _flushInterval.ToHms(), configuration.MaxBatchEventCount, _maxQueueEventCount,
+					_compressRequestBody);
 
 			_eventQueue = new BatchBlock<object>(configuration.MaxBatchEventCount);
 
@@ -208,7 +216,10 @@ namespace Elastic.Apm.Report
 			// _serializationBuffer is guaranteed idle before we dispose it.
 			base.Dispose(disposing);
 			if (disposing)
+			{
 				_serializationBuffer.Dispose();
+				_compressionBuffer.Dispose();
+			}
 		}
 
 		/// <inheritdoc cref="IFlushablePayloadSender"/>
@@ -545,11 +556,17 @@ namespace Elastic.Apm.Report
 					}
 				}
 
-				// Wrap in a non-owning view so StreamContent.Dispose() doesn't close _serializationBuffer.
-				var sendStream = new MemoryStream(_serializationBuffer.GetBuffer(), 0, (int)_serializationBuffer.Length, writable: false);
+				// Compress into a reused buffer before sending, rather than with a compressing HttpContent, so the request keeps a
+				// Content-Length instead of switching to chunked transfer encoding, and the body needs no per-request allocations.
+				var body = _compressRequestBody ? Compress(_serializationBuffer, _compressionBuffer) : _serializationBuffer;
+
+				// Wrap in a non-owning view so StreamContent.Dispose() doesn't close the reused buffer.
+				var sendStream = new MemoryStream(body.GetBuffer(), 0, (int)body.Length, writable: false);
 				using (var content = new StreamContent(sendStream))
 				{
 					content.Headers.ContentType = MediaTypeHeaderValue;
+					if (_compressRequestBody)
+						content.Headers.ContentEncoding.Add("gzip");
 
 #if NET
 					HttpResponseMessage response;
@@ -629,6 +646,14 @@ namespace Elastic.Apm.Report
 						, string.Join($",{Environment.NewLine}{TextUtils.Indentation}", queueItems)
 					);
 			}
+		}
+
+		internal static MemoryStream Compress(MemoryStream source, MemoryStream destination)
+		{
+			destination.SetLength(0);
+			using (var gzip = new GZipStream(destination, CompressionLevel.Fastest, leaveOpen: true))
+				gzip.Write(source.GetBuffer(), 0, (int)source.Length);
+			return destination;
 		}
 
 		private void Serialize(object item, string eventType, TextWriter writer)
