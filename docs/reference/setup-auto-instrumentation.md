@@ -18,7 +18,7 @@ applies_to:
 Profiler auto instrumentation lets you add {{product.apm}} to a .NET application (including ASP.NET Core and ASP.NET apps) without modifying source code or adding NuGet packages. Set a few environment variables, start your application, and the profiler automatically captures incoming request transactions, outgoing HTTP calls, database queries, and more for the technologies in the following section. This approach is useful for getting started quickly with zero code changes, for instrumenting applications you don't own, or for applying a single configuration change across all services on a host.
 
 ::::{note}
-**Not sure whether you have .NET or .NET Framework?** ".NET" (formerly ".NET Core") refers to modern versions such as .NET 10 and .NET 11. ".NET Framework" is the older Windows-only runtime (versions 4.6.2 to 4.8.1). If you're unsure which your application targets, open its `.csproj` file and check the `<TargetFramework>` element: values like `net10.0` or `net11.0` mean .NET; values like `net472` or `net48` mean .NET Framework.
+**Not sure whether you have .NET or .NET Framework?** ".NET" (formerly ".NET Core") refers to modern versions such as .NET 10 and .NET 11. ".NET Framework" is the older Windows-only runtime (versions 4.6.2 to 4.8.1). If you're unsure which your application targets, open its `.csproj` file and check the `<TargetFramework>` element: values like `net10.0` or `net11.0` mean .NET. Values like `net472` or `net48` mean .NET Framework.
 ::::
 
 ::::{tip}
@@ -36,7 +36,7 @@ This approach supports the following platforms and runtimes:
 \*\* Minimum GLIBC version 2.14.
 
 ::::{note}
-The profiler-based agent is only officially tested and supported on .NET runtimes that Microsoft still supports. .NET 8 and .NET 9 reached end of support on November 10, 2026, and are no longer supported. The profiler continues to work on them for now, but you should upgrade to .NET 10 or newer. While the profiler might work on older runtimes no longer supported by Microsoft, this is not guaranteed. ARM and 32-bit processes are not supported. IIS web garden (multi-worker process) mode is not supported.
+The profiler-based agent is only officially tested and supported on .NET runtimes that Microsoft still supports. .NET 8 and .NET 9 reached end of support on November 10, 2026, and are no longer supported. The profiler continues to work on them for now, but you should upgrade to .NET 10 or later. While the profiler might work on older runtimes no longer supported by Microsoft, this is not guaranteed. ARM and 32-bit processes are not supported. IIS web garden (multi-worker process) mode is not supported.
 ::::
 
 It instruments the following technologies:
