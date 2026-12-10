@@ -75,7 +75,9 @@ jobs:
         run: ./build.sh test --test-suite unit
         
   azure-tests:
-    runs-on: ubuntu-latest
+    # Pinned: the Azure Functions Core Tools install uses the Ubuntu 24.04 Microsoft package repository,
+    # which conflicts with the packages-microsoft-prod package preinstalled on the ubuntu-26.04 image.
+    runs-on: ubuntu-24.04
     needs: [ 'format', 'tests' ]
     if: |
       github.event_name != 'pull_request'
@@ -118,7 +120,9 @@ jobs:
           done
           
   integration-tests:
-    runs-on: ubuntu-latest
+    # Pinned: on the ubuntu-26.04 image (Docker 29), Testcontainers image pulls intermittently fail
+    # with "failed to extract layer ... failed to Lchown", causing DockerImageNotFoundException.
+    runs-on: ubuntu-24.04
     needs: [ 'format', 'tests' ]
     steps:
       - uses: actions/checkout@v7
