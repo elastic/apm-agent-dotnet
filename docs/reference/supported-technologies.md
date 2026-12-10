@@ -29,6 +29,10 @@ The {{product.apm-agent-dotnet}} for .NET libraries and components target .NET S
 
 We support .NET runtimes ≤10.0.x and .NET Framework runtimes from 4.6.2 to 4.8.1 for as long as they receive active support from Microsoft per the [.NET support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core) and [.NET Framework support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-framework). When Microsoft ends support for a runtime version, so does Elastic. Issues reported against unsupported runtimes will only be acted on if they also affect a supported runtime.
 
+::::{important}
+.NET 8 and .NET 9 reached end of support from Microsoft on November 10, 2026, so Elastic no longer supports them. The agent packages still include `net8.0` targets, so applications on these runtimes continue to work for now. However, we do not test or fix issues specific to them, and we might remove these targets in a future release. Upgrade your applications to .NET 10 or later to stay supported.
+::::
+
 ::::{warning}
 Native AOT is not supported. The agent relies on reflection, runtime IL emit, and embedded libraries that are incompatible with AOT compilation. Attempting to use the agent in a Native AOT-published application will fail at runtime.
 ::::
