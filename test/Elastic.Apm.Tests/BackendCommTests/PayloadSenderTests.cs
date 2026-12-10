@@ -4,10 +4,12 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Elastic.Apm.Api;
@@ -406,7 +408,7 @@ namespace Elastic.Apm.Tests.BackendCommTests
 			var received = new List<string>();
 			var handler = new MockHttpMessageHandler((request, _) =>
 			{
-				var body = request.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+				var body = request.Content.ReadIntakeBodyAsync().GetAwaiter().GetResult();
 				lock (received)
 					received.Add(body);
 				return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Accepted));
@@ -577,7 +579,7 @@ namespace Elastic.Apm.Tests.BackendCommTests
 			var receivedBodies = new List<string>();
 			var handler = new MockHttpMessageHandler((request, _) =>
 			{
-				var body = request.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+				var body = request.Content.ReadIntakeBodyAsync().GetAwaiter().GetResult();
 				lock (receivedBodies)
 					receivedBodies.Add(body);
 				return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Accepted));
@@ -621,6 +623,57 @@ namespace Elastic.Apm.Tests.BackendCommTests
 			// Batch B's body must contain only B-prefixed names.
 			batchBBody.Should().Contain("BatchB-Tx", "second batch must include BatchB transactions");
 			batchBBody.Should().NotContain("BatchA-Tx", "BatchA data must not bleed into BatchB's HTTP body");
+		}
+
+		[Theory]
+		[InlineData(null, true)]
+		[InlineData("true", true)]
+		[InlineData("false", false)]
+		public async Task CompressRequestBody_controls_gzip_encoding_of_intake_requests(string compressRequestBody, bool expectGzip)
+		{
+			var contentEncodings = new List<string>();
+			var bodies = new List<string>();
+			var handler = new MockHttpMessageHandler((request, _) =>
+			{
+				var body = request.Content.ReadIntakeBodyAsync().GetAwaiter().GetResult();
+				lock (bodies)
+				{
+					contentEncodings.Add(string.Join(",", request.Content.Headers.ContentEncoding));
+					bodies.Add(body);
+				}
+				return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Accepted));
+			});
+
+			var config = new MockConfiguration(_logger, flushInterval: "3600s", compressRequestBody: compressRequestBody);
+			var service = Service.GetDefaultService(config, _logger);
+			using var payloadSender = new PayloadSenderV2(_logger, config, service, new Api.System(),
+				MockApmServerInfo.Version710, handler, TestDisplayName);
+			using var agent = new ApmAgent(new TestAgentComponents(_logger, payloadSender: payloadSender));
+
+			var transactionName = "CompressedTransaction";
+			await payloadSender.EnqueueEventInternal(new Transaction(agent, transactionName, "test"), "Transaction");
+			await agent.FlushAsync(new CancellationTokenSource(10.Seconds()).Token);
+
+			lock (bodies)
+			{
+				bodies.Should().ContainSingle();
+				contentEncodings.Single().Should().Be(expectGzip ? "gzip" : "");
+				bodies.Single().Should().Contain(transactionName);
+			}
+		}
+
+		[Fact]
+		public void Compress_round_trips_and_reuses_the_destination_buffer()
+		{
+			var destination = new MemoryStream();
+			foreach (var text in new[] { new string('a', 10_000) + "first", "second" })
+			{
+				var bytes = Encoding.UTF8.GetBytes(text);
+				var source = new MemoryStream(bytes, 0, bytes.Length, writable: false, publiclyVisible: true);
+				var compressed = PayloadSenderV2.Compress(source, destination);
+
+				IntakeRequestContent.ReadIntakeBody(new MemoryStream(compressed.ToArray()), isGzip: true).Should().Be(text);
+			}
 		}
 
 		internal class TestArgs

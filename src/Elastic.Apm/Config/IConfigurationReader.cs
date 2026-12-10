@@ -81,6 +81,13 @@ namespace Elastic.Apm.Config
 		string CloudProvider { get; }
 
 		/// <summary>
+		/// If <c>true</c>, the default, the agent compresses the event data it sends to APM server with gzip, which
+		/// considerably reduces network traffic for a small CPU cost. Set it to <c>false</c> if something between the agent
+		/// and APM server cannot handle compressed request bodies.
+		/// </summary>
+		bool CompressRequestBody { get; }
+
+		/// <summary>
 		/// Disables the collection of certain metrics. If the name of a metric matches any of the wildcard expressions, it will
 		/// not be collected
 		/// </summary>

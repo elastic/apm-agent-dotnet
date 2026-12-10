@@ -27,6 +27,7 @@ namespace Elastic.Apm.Config
 			public const bool CaptureHeaders = true;
 			public const bool CentralConfig = true;
 			public const string CloudProvider = SupportedValues.CloudProviderAuto;
+			public const bool CompressRequestBody = true;
 			public const bool OpenTelemetryBridgeEnabled = true;
 			public const bool OpenTelemetryBridgeExperimentalSourcesEnabled = false;
 			public const string ExitSpanMinDuration = "0ms";
