@@ -2,6 +2,7 @@
 // Elasticsearch B.V licenses this file to you under the Apache 2.0 License.
 // See the LICENSE file in the project root for more information
 
+using Elastic.Apm.Helpers;
 using Elastic.Apm.Logging;
 
 namespace Elastic.Apm.Config
@@ -19,6 +20,8 @@ namespace Elastic.Apm.Config
 			_currentSnapshot = initialSnapshot;
 
 			ConfigurationLogger.PrintAgentLogPreamble(_logger, _currentSnapshot);
+			// Outside the preamble so the warning still appears when the log level hides Info messages.
+			EndOfLifeRuntime.LogWarningIfEndOfLife(_logger);
 		}
 
 		private volatile IConfiguration _currentSnapshot;
