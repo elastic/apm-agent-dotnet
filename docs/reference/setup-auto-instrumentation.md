@@ -302,8 +302,6 @@ $environment = [string[]]@(
   "ELASTIC_APM_SERVER_URL=<apm server url>", <2>
   "ELASTIC_APM_API_KEY=<api key>", <3>
   "ELASTIC_APM_SERVICE_NAME=<your-service-name>") <4>
-  "ELASTIC_APM_SERVER_URL=<apm server url>",
-  "ELASTIC_APM_SECRET_TOKEN=<secret token>")
 
 Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\<service-name> -Name Environment -Value $environment <5>
 ```
