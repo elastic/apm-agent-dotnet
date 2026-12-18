@@ -46,12 +46,12 @@
     <PackageVersion Include="Elasticsearch.Net" Version="7.17.5" />
     <PackageVersion Include="Elasticsearch.Net.VirtualizedCluster" Version="7.6.1" />
     <PackageVersion Include="EntityFramework" Version="6.5.2" PrivateAssets="All" />
-    <PackageVersion Include="Fake.Core.Environment" Version="6.0.0" />
-    <PackageVersion Include="Fake.Core.SemVer" Version="6.0.0" />
-    <PackageVersion Include="Fake.DotNet.MsBuild" Version="6.0.0" />
-    <PackageVersion Include="Fake.IO.FileSystem" Version="6.0.0" />
-    <PackageVersion Include="Fake.IO.Zip" Version="6.0.0" />
-    <PackageVersion Include="Fake.Tools.Git" Version="6.0.0" />
+    <PackageVersion Include="Fake.Core.Environment" Version="6.1.0" />
+    <PackageVersion Include="Fake.Core.SemVer" Version="6.1.0" />
+    <PackageVersion Include="Fake.DotNet.MsBuild" Version="6.1.0" />
+    <PackageVersion Include="Fake.IO.FileSystem" Version="6.1.0" />
+    <PackageVersion Include="Fake.IO.Zip" Version="6.1.0" />
+    <PackageVersion Include="Fake.Tools.Git" Version="6.1.0" />
     <PackageVersion Include="FluentAssertions" Version="7.0.0" />
     <PackageVersion Include="FluentAssertions.Analyzers" Version="0.34.1" />
     <PackageVersion Include="GitHubActionsTestLogger" Version="2.4.1" PrivateAssets="All" />
@@ -70,7 +70,7 @@
     <PackageVersion Include="NLog" Version="4.6.8" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageVersion Include="Nullean.VsTest.Pretty.TestLogger" Version="0.4.0" PrivateAssets="All" />
-    <PackageVersion Include="Octokit" Version="0.32.0" />
+    <PackageVersion Include="Octokit" Version="0.41.0" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.19.1" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.19.0" />
     <PackageVersion Include="Oracle.ManagedDataAccess" Version="21.17.0" />
