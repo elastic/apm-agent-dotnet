@@ -18,7 +18,7 @@ namespace Elastic.Apm.Profiler.Managed.Tests.Kafka
 
 	public sealed class KafkaFixture(IMessageSink sink) : IAsyncLifetime
 	{
-		private readonly KafkaContainer _container = new KafkaBuilder().Build();
+		private readonly KafkaContainer _container = new KafkaBuilder("confluentinc/cp-kafka:6.1.9").Build();
 
 		public string BootstrapServers => _container.GetBootstrapAddress();
 

@@ -15,7 +15,7 @@ namespace Elastic.Apm.Elasticsearch.Tests
 {
 	public sealed class ElasticsearchFixture(IMessageSink sink) : IAsyncLifetime
 	{
-		private readonly ElasticsearchContainer _container = new ElasticsearchBuilder().Build();
+		private readonly ElasticsearchContainer _container = new ElasticsearchBuilder("elasticsearch:8.6.1").Build();
 
 		public string ConnectionString => _container.GetConnectionString();
 

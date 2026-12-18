@@ -11,7 +11,7 @@ Agent.Subscribe(new SqlClientDiagnosticSubscriber());
 using var instance = Agent.Instance;
 
 Console.WriteLine("Starting mssql container");
-await using var msSql = new MsSqlBuilder().Build();
+await using var msSql = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-CU14-ubuntu-22.04").Build();
 await msSql.StartAsync();
 var connectionString = msSql.GetConnectionString();
 

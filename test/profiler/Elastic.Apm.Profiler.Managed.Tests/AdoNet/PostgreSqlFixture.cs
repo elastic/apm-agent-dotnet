@@ -18,7 +18,7 @@ namespace Elastic.Apm.Profiler.Managed.Tests.AdoNet
 
 	public sealed class PostgreSqlFixture(IMessageSink sink) : IAsyncLifetime
 	{
-		private readonly PostgreSqlContainer _container = new PostgreSqlBuilder().Build();
+		private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:15.1").Build();
 
 		public string ConnectionString => _container.GetConnectionString();
 

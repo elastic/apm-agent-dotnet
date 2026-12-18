@@ -32,7 +32,7 @@ namespace Elastic.Apm.Profiler.Managed.Tests.AdoNet
 				_sink.OnMessage(new DiagnosticMessage($"Skipping {nameof(OracleSqlFixture)} on non windows platforms."));
 				return;
 			}
-			_container = new OracleBuilder().Build();
+			_container = new OracleBuilder("gvenzl/oracle-xe:21.3.0-slim-faststart").Build();
 		}
 
 		public async Task InitializeAsync()

@@ -19,6 +19,9 @@ namespace Elastic.Apm.Profiler.Managed.Tests.AdoNet
 
 	public sealed class SqlServerFixture : IAsyncLifetime
 	{
+		// Image used by Testcontainers.MsSql 4.0.0 by default
+		private const string DefaultImage = "mcr.microsoft.com/mssql/server:2022-CU14-ubuntu-22.04";
+		private const string LinuxImage = "mcr.microsoft.com/mssql/server:2022-latest";
 		private readonly IMessageSink _sink;
 		private readonly MsSqlContainer _container;
 
@@ -28,13 +31,12 @@ namespace Elastic.Apm.Profiler.Managed.Tests.AdoNet
 			// see: https://blog.rufer.be/2024/09/22/workaround-fix-testcontainers-sql-error-docker-dotnet-dockerapiexception-docker-api-responded-with-status-codeconflict/
 			if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
 			{
-				_container = new MsSqlBuilder()
-					.WithImage("mcr.microsoft.com/mssql/server:2022-latest")
+				_container = new MsSqlBuilder(LinuxImage)
 					.Build();
 			}
 			else
 			{
-				_container = new MsSqlBuilder()
+				_container = new MsSqlBuilder(DefaultImage)
 					.Build();
 			}
 		}
