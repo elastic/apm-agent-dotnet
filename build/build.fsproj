@@ -38,8 +38,7 @@
 
     <PackageReference Include="Octokit" />
     <PackageReference Include="Proc" />
-    
-    
+    <PackageReference Include="System.Drawing.Common" />
   </ItemGroup>
 
 </Project>
