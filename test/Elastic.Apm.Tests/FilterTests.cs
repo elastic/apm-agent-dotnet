@@ -251,9 +251,8 @@ public class FilterTests
 	) =>
 		new((r, _) =>
 		{
-			using var reader = new StreamReader(r.Content.ReadAsStreamAsync().Result);
 			var serializer = new PayloadItemSerializer();
-			var content = reader.ReadToEnd();
+			var content = r.Content.ReadIntakeBodyAsync().Result;
 			var payloadStrings = content.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
 
 			var transactions = new List<Transaction>();

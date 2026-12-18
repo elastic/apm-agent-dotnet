@@ -48,6 +48,8 @@ namespace Elastic.Apm.BackendComm.CentralConfig
 
 		public string CloudProvider => _mainConfiguration.CloudProvider;
 
+		public bool CompressRequestBody => _mainConfiguration.CompressRequestBody;
+
 		public string Description { get; }
 
 		public IReadOnlyList<WildcardMatcher> DisableMetrics => _mainConfiguration.DisableMetrics;

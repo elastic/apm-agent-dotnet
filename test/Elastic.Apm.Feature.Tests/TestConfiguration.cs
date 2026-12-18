@@ -32,6 +32,7 @@ namespace Elastic.Apm.Feature.Tests
 		public bool CaptureHeaders { get; set; } = DefaultValues.CaptureHeaders;
 		public bool CentralConfig { get; set; } = DefaultValues.CentralConfig;
 		public string CloudProvider { get; set; } = SupportedValues.CloudProviderNone;
+		public bool CompressRequestBody { get; set; } = DefaultValues.CompressRequestBody;
 		public IReadOnlyList<WildcardMatcher> DisableMetrics { get; set; } = new List<WildcardMatcher>();
 		public bool Enabled { get; set; } = true;
 		public string Environment { get; set; }

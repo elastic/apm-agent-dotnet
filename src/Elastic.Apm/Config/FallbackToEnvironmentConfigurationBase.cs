@@ -91,6 +91,7 @@ namespace Elastic.Apm.Config
 			CaptureHeaders = ParseCaptureHeaders(Lookup(ConfigurationOption.CaptureHeaders));
 			CentralConfig = ParseCentralConfig(Lookup(ConfigurationOption.CentralConfig));
 			CloudProvider = ParseCloudProvider(Lookup(ConfigurationOption.CloudProvider));
+			CompressRequestBody = ParseCompressRequestBody(Lookup(ConfigurationOption.CompressRequestBody));
 			DisableMetrics = ParseDisableMetrics(Lookup(ConfigurationOption.DisableMetrics));
 			Enabled = ParseEnabled(Lookup(ConfigurationOption.Enabled));
 			OpenTelemetryBridgeEnabled =
@@ -183,6 +184,8 @@ namespace Elastic.Apm.Config
 		public bool CentralConfig { get; }
 
 		public string CloudProvider { get; }
+
+		public bool CompressRequestBody { get; }
 
 		public IReadOnlyList<WildcardMatcher> DisableMetrics { get; }
 
