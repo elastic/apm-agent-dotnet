@@ -7,6 +7,8 @@
 
   <ItemGroup>
     <PackageReference Include="MySql.Data" />
+    <!-- No MySql.Data release inside the instrumented range (<9.0.0) avoids the vulnerable transitive System.Drawing.Common 4.7.0 -->
+    <PackageReference Include="System.Drawing.Common" />
   </ItemGroup>
 
   <ItemGroup>
