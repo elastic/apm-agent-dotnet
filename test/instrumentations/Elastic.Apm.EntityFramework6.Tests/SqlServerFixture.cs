@@ -15,9 +15,11 @@ namespace Elastic.Apm.EntityFramework6.Tests;
 
 public sealed class SqlServerFixture(IMessageSink sink) : IAsyncLifetime
 {
-	private readonly MsSqlContainer _container = RuntimeInformation.IsOSPlatform(OSPlatform.Linux)
-			? new MsSqlBuilder().WithImage("mcr.microsoft.com/mssql/server:2022-latest").Build()
-			: new MsSqlBuilder().Build();
+	private const string DefaultImage = "mcr.microsoft.com/mssql/server:2022-CU14-ubuntu-22.04";
+	private const string LinuxImage = "mcr.microsoft.com/mssql/server:2022-latest";
+
+	private readonly MsSqlContainer _container = new MsSqlBuilder(
+		RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? LinuxImage : DefaultImage).Build();
 
 	private readonly IMessageSink _sink = sink;
 
