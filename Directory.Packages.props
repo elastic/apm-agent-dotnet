@@ -45,7 +45,7 @@
     <PackageVersion Include="Elastic.CommonSchema.BenchmarkDotNetExporter" Version="1.5.0" />
     <PackageVersion Include="Elasticsearch.Net" Version="7.17.5" />
     <PackageVersion Include="Elasticsearch.Net.VirtualizedCluster" Version="7.6.1" />
-    <PackageVersion Include="EntityFramework" Version="6.3.0" PrivateAssets="All" />
+    <PackageVersion Include="EntityFramework" Version="6.5.2" PrivateAssets="All" />
     <PackageVersion Include="Fake.Core.Environment" Version="6.0.0" />
     <PackageVersion Include="Fake.Core.SemVer" Version="6.0.0" />
     <PackageVersion Include="Fake.DotNet.MsBuild" Version="6.0.0" />

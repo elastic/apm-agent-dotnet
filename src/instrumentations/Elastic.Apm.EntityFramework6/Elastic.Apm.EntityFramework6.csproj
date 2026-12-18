@@ -8,13 +8,12 @@
     <PackageTags>apm, monitoring, elastic, elasticapm, analytics, entiryframework6, ef6</PackageTags>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
-  <ItemGroup Condition=" '$(TargetFramework)' == 'net462' ">
-    <PackageReference Include="EntityFramework"  PrivateAssets="All" VersionOverride="6.2.0" />
-  </ItemGroup>
-  <ItemGroup Condition=" '$(TargetFramework)' == 'netstandard2.1' ">
-    <PackageReference Include="EntityFramework" PrivateAssets="All" />
-  </ItemGroup>
   <ItemGroup>
+    <!--
+      Compile reference only. Consumers bring their own EntityFramework package: it is not a
+      dependency of this package. EntityFramework 6.5.x is the only line Microsoft supports.
+    -->
+    <PackageReference Include="EntityFramework" PrivateAssets="All" />
     <ProjectReference Include="..\..\Elastic.Apm\Elastic.Apm.csproj" />
   </ItemGroup>
 </Project>
