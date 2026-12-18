@@ -9,6 +9,9 @@
     <PackageReference Include="Azure.Messaging.ServiceBus"/>
     <PackageReference Include="Microsoft.Azure.ServiceBus"/>
     <PackageReference Include="Newtonsoft.Json"/>
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt"/>
+    <PackageReference Include="System.Net.Http"/>
+    <PackageReference Include="System.Text.RegularExpressions"/>
   </ItemGroup>
   
   <ItemGroup>

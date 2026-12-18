@@ -10,6 +10,8 @@
 
   <ItemGroup>
     <PackageReference Include="JetBrains.Profiler.Api"/>
+    <PackageReference Include="System.Net.Http"/>
+    <PackageReference Include="System.Text.RegularExpressions"/>
   </ItemGroup>
 
   <ItemGroup>
