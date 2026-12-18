@@ -13,6 +13,8 @@
     <PackageReference Include="Microsoft.Web.Administration" />
     <PackageReference Include="Polly" />
     <PackageReference Include="System.IO.FileSystem.AccessControl" />
+    <PackageReference Include="System.Net.Http" />
+    <PackageReference Include="System.Text.RegularExpressions" />
     <ProjectReference Include="$(SrcIntegrations)\Elastic.Apm.AspNetFullFramework\Elastic.Apm.AspNetFullFramework.csproj">
       <SetTargetFramework>TargetFramework=net462</SetTargetFramework>
     </ProjectReference>
