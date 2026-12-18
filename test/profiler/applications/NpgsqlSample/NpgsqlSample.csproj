@@ -7,9 +7,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Npgsql" VersionOverride="5.0.18" />
+      <PackageReference Include="Npgsql" VersionOverride="$(NpgsqlVersion)" />
       <!-- Npgsql 5.0.x pulls the vulnerable transitive System.Text.Encodings.Web 4.6.0 on net462 -->
-      <PackageReference Include="System.Text.Encodings.Web" VersionOverride="4.7.2" Condition="'$(TargetFramework)'=='net462'" />
+      <!-- Later Npgsql versions need System.Text.Encodings.Web 6.0.0 or higher, so the override applies to 5.x only -->
+      <PackageReference Include="System.Text.Encodings.Web" VersionOverride="4.7.2" Condition="'$(TargetFramework)'=='net462' AND $(NpgsqlVersion.StartsWith('5.'))" />
     </ItemGroup>
 
     <ItemGroup>
