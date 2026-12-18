@@ -18,7 +18,9 @@ applies_to:
 
 | Package | Supported versions |
 | --- | --- |
-| `EntityFramework` | ≥6.2 ≤6.5.2 |
+| `EntityFramework` | ≥6.5.2 <7.0.0 |
+
+We support the `EntityFramework` versions that Microsoft supports per the [Entity Framework support policy](https://learn.microsoft.com/ef/efcore-and-ef6/support). Microsoft supports only the latest patch of the latest released version of Entity Framework 6. Earlier versions, such as 6.2 to 6.4, are likely to continue to work, but they are unsupported. Issues reported against unsupported versions will only be acted on if they also affect a supported version.
 
 For the full compatibility matrix including supported installation methods, refer to [Data access technologies](/reference/supported-technologies.md#supported-data-access-technologies).
 
@@ -55,8 +57,6 @@ DbInterception.Add(new Elastic.Apm.EntityFramework6.Ef6Interceptor());
 ```
 
 For example, in an ASP.NET application, you can place the above call in the `Application_Start` method.
-
-Instrumentation works with EntityFramework ≥6.2 ≤6.5.2 NuGet packages.
 
 ::::{note}
 Be careful not to execute `DbInterception.Add` for the same interceptor type more than once, as this will register multiple instances, causing multiple database spans to be captured for every SQL command.

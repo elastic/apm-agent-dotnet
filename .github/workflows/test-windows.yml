@@ -68,6 +68,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Bootstrap Action Workspace
         uses: ./.github/workflows/bootstrap
+        with:
+          tc-cloud: ${{ secrets.TC_CLOUD_TOKEN }}
 
       - name: 'Tests: Integrations'
         run: ./build.bat test --test-suite integrations
