@@ -15,7 +15,7 @@ Console.CancelKeyPress += (_, eventArgs) =>
 	ctx.Cancel();
 };
 
-await using var container = new RedisBuilder().Build();
+await using var container = new RedisBuilder("redis:7.0").Build();
 await container.StartAsync();
 
 var connection = await ConnectionMultiplexer.ConnectAsync(container.GetConnectionString());

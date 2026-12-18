@@ -23,7 +23,7 @@ namespace Elastic.Apm.MongoDb.Tests.Fixture
 
 		private readonly TConfiguration _configuration;
 
-		private readonly MongoDbContainer _container = new MongoDbBuilder().WithImage(MongoDbImage).Build();
+		private readonly MongoDbContainer _container = new MongoDbBuilder(MongoDbImage).Build();
 
 		public MongoFixture(IMessageSink sink)
 		{

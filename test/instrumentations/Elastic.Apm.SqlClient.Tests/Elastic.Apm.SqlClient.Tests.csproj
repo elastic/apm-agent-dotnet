@@ -11,6 +11,8 @@
     <PackageReference Include="Testcontainers.MsSql" />
   </ItemGroup>
   <ItemGroup Condition=" '$(TargetFramework)' == 'net462' ">
+    <!-- Testcontainers.MsSql -> SSH.NET 2026.0.0 brings a vulnerable Microsoft.Bcl.Cryptography on net462 -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" VersionOverride="3.1.32" />
     <PackageReference Update="Microsoft.Data.SqlClient" VersionOverride="2.1.7" />
   </ItemGroup>

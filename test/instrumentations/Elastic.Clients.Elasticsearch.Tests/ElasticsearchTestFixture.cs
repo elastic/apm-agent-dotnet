@@ -17,7 +17,7 @@ public sealed class ElasticsearchTestFixture(IMessageSink sink) : IAsyncLifetime
 {
 	private readonly IMessageSink _sink = sink;
 
-	public ElasticsearchContainer Container { get; } = new ElasticsearchBuilder().Build();
+	public ElasticsearchContainer Container { get; } = new ElasticsearchBuilder("elasticsearch:8.6.1").Build();
 
 	public ElasticsearchClient? Client { get; private set; }
 

@@ -19,13 +19,15 @@ namespace Elastic.Apm.StackExchange.Redis.Tests
 {
 	public class ProfilingSessionTests
 	{
+		private const string RedisImage = "redis:7.0";
+
 		[DockerFact]
 		public async Task Capture_Redis_Commands_On_Transaction()
 		{
 			var cts = new CancellationTokenSource();
 			cts.CancelAfter(TimeSpan.FromMinutes(2));
 
-			await using var container = new RedisBuilder().Build();
+			await using var container = new RedisBuilder(RedisImage).Build();
 			await container.StartAsync(cts.Token);
 
 			var connection = await ConnectionMultiplexer.ConnectAsync(container.GetConnectionString());
@@ -86,7 +88,7 @@ namespace Elastic.Apm.StackExchange.Redis.Tests
 			var cts = new CancellationTokenSource();
 			cts.CancelAfter(TimeSpan.FromMinutes(2));
 
-			await using var container = new RedisBuilder().Build();
+			await using var container = new RedisBuilder(RedisImage).Build();
 			await container.StartAsync(cts.Token);
 
 			var connection = await ConnectionMultiplexer.ConnectAsync(container.GetConnectionString());

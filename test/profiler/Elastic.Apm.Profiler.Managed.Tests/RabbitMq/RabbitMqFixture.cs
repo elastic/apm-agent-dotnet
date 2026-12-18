@@ -18,7 +18,7 @@ namespace Elastic.Apm.Profiler.Managed.Tests.RabbitMq
 
 	public sealed class RabbitMqFixture(IMessageSink sink) : IAsyncLifetime
 	{
-		private readonly RabbitMqContainer _container = new RabbitMqBuilder().Build();
+		private readonly RabbitMqContainer _container = new RabbitMqBuilder("rabbitmq:3.11").Build();
 
 		public string ConnectionString => _container.GetConnectionString();
 
