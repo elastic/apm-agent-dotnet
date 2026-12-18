@@ -101,7 +101,8 @@ namespace Elastic.Apm.EntityFrameworkCore.Tests
 					, () => { ExecuteTestCrudSequence(() => externalDbType.DbContextBuilder(connectionDetails)); });
 			}
 			mockPayloadSender.Transactions.Should().HaveCount(1);
-			mockPayloadSender.Spans.ForEach(span =>
+			// Newer MySQL connectors emit their own OpenTelemetry spans, which the agent bridges. Only assert on the EF Core spans.
+			mockPayloadSender.Spans.Where(span => (span as Span)?.Otel == null).ForEach(span =>
 			{
 				span.Type.Should().Be(ApiConstants.TypeDb);
 				span.Subtype.Should().Be(externalDbType.SpanSubtype);

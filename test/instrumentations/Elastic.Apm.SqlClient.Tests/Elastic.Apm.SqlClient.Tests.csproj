@@ -15,6 +15,9 @@
     <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" VersionOverride="3.1.32" />
     <PackageReference Update="Microsoft.Data.SqlClient" VersionOverride="2.1.7" />
+    <!-- Microsoft.Data.SqlClient 2.1.7 pulls vulnerable 6.8.0 versions of these packages (GHSA-59j7-ghrg-fj52) -->
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
   </ItemGroup>
   <ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
