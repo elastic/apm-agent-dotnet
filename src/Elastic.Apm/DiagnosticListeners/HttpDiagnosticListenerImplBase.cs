@@ -262,7 +262,9 @@ namespace Elastic.Apm.DiagnosticListeners
 				{
 					if (sb.Length > 0)
 						sb.Append(",");
-					sb.Append($"{item.Key}={item.Value}");
+					// Activity.Baggage holds decoded values, which can contain characters that are
+					// not allowed in a header (CR, LF) or that delimit baggage entries.
+					sb.Append($"{Uri.EscapeDataString(item.Key)}={Uri.EscapeDataString(item.Value ?? string.Empty)}");
 				}
 				RequestHeadersAdd(request, BaggageHeaderName, sb.ToString());
 			}
