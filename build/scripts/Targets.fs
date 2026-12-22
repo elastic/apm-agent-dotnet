@@ -205,7 +205,7 @@ module Main =
                 let packageDirectories =
                     let p = cmdLine.GetValue(packageIdsOption)
                     match p with
-                    | null -> IO.Directory.GetDirectories (Paths.BuildOutputFolder, "Elastic.*")
+                    | null | [||] -> IO.Directory.GetDirectories (Paths.BuildOutputFolder, "Elastic.*")
                     | _ -> p |> Array.map Paths.BuildOutput
                     
                 packageDirectories
