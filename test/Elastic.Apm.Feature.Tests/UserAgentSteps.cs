@@ -13,10 +13,9 @@ using Elastic.Apm.Report;
 using Elastic.Apm.Tests.Utilities;
 using Elastic.Apm.Tests.Utilities.XUnit;
 using FluentAssertions;
-using RichardSzalay.MockHttp;
 using Reqnroll;
+using RichardSzalay.MockHttp;
 using Xunit.Abstractions;
-
 using static Elastic.Apm.BackendComm.BackendCommUtils.ApmServerEndpoints;
 using MockHttpMessageHandler = RichardSzalay.MockHttp.MockHttpMessageHandler;
 
