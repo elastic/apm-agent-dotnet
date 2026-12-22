@@ -4,8 +4,9 @@
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>@ViewBag.Title - Elastic APM</title>
-	@Styles.Render("~/Content/css")
-	@Scripts.Render("~/bundles/modernizr")
+	<link href="@Url.Content("~/Content/bootstrap.css")" rel="stylesheet"/>
+	<link href="@Url.Content("~/Content/Site.css")" rel="stylesheet"/>
+	<script src="@Url.Content("~/Scripts/modernizr-2.8.3.js")"></script>
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-fixed-top navbar-light bg-light">
@@ -46,8 +47,8 @@
 	</footer>
 </div>
 
-@Scripts.Render("~/bundles/jquery")
-@Scripts.Render("~/bundles/bootstrap")
+<script src="@Url.Content("~/Scripts/jquery-3.3.1.js")"></script>
+<script src="@Url.Content("~/Scripts/bootstrap.js")"></script>
 @RenderSection("scripts", false)
 </body>
 </html>

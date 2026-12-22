@@ -8,8 +8,9 @@
 	<meta charset="utf-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title><%: Title %> - My ASP.NET Application</title>
-	<%: System.Web.Optimization.Styles.Render("~/Content/css") %>
-	<%: System.Web.Optimization.Scripts.Render("~/bundles/modernizr") %>
+	<link href="<%: ResolveUrl("~/Content/bootstrap.css") %>" rel="stylesheet"/>
+	<link href="<%: ResolveUrl("~/Content/Site.css") %>" rel="stylesheet"/>
+	<script src="<%: ResolveUrl("~/Scripts/modernizr-2.8.3.js") %>"></script>
 </head>
 <body>
 <form id="HtmlForm" runat="server">
@@ -72,8 +73,8 @@
 	</footer>
 </div>
 
-<%: System.Web.Optimization.Scripts.Render("~/bundles/jquery") %>
-<%: System.Web.Optimization.Scripts.Render("~/bundles/bootstrap") %>
+<script src="<%: ResolveUrl("~/Scripts/jquery-3.3.1.js") %>"></script>
+<script src="<%: ResolveUrl("~/Scripts/bootstrap.js") %>"></script>
 </form>
 </body>
 </html>
