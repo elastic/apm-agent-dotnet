@@ -2,16 +2,16 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "assembly-differ": {
-      "version": "0.18.2",
-      "commands": [
-        "assembly-differ"
-      ]
-    },
     "minver-cli": {
       "version": "8.0.0",
       "commands": [
         "minver"
+      ]
+    },
+    "assembly-differ": {
+      "version": "0.18.2",
+      "commands": [
+        "assembly-differ"
       ]
     }
   }
