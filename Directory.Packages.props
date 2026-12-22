@@ -45,7 +45,9 @@
     <PackageVersion Include="Bullseye" Version="6.3.0" />
     <PackageVersion Include="CommandLineParser" Version="2.9.1" />
     <PackageVersion Include="Confluent.Kafka" Version="2.16.0" />
-    <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="9.6.2" />
+    <!-- Test-only. 8.19.27 is the newest client on Elastic.Transport 1.x: Elastic.Transport 2.x connects with keep-alive
+         socket options that break connection retries on Linux. A 9.x client also needs an Elasticsearch 9 test server. -->
+    <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="8.19.27" />
     <PackageVersion Include="Elasticsearch.Net" Version="7.17.5" />
     <PackageVersion Include="Elasticsearch.Net.VirtualizedCluster" Version="7.17.5" />
     <PackageVersion Include="EntityFramework" Version="6.5.2" PrivateAssets="All" />

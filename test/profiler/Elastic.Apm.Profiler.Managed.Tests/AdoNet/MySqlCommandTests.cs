@@ -45,7 +45,10 @@ namespace Elastic.Apm.Profiler.Managed.Tests.AdoNet
 					["MYSQL_CONNECTION_STRING"] = _fixture.ConnectionString,
 					["ELASTIC_APM_DISABLE_METRICS"] = "*",
 					["ELASTIC_APM_EXIT_SPAN_MIN_DURATION"] = "0",
-					["ELASTIC_APM_SPAN_COMPRESSION_ENABLED"] = "false"
+					["ELASTIC_APM_SPAN_COMPRESSION_ENABLED"] = "false",
+					// MySql.Data 8.1+ emits its own "connector-net" activities, which the OpenTelemetry bridge would turn into
+					// extra transactions. This test covers the profiler integration only.
+					["ELASTIC_APM_OPENTELEMETRY_BRIDGE_DENIED_ACTIVITY_SOURCES"] = "connector-net"
 				};
 
 				profiledApplication.Start(
