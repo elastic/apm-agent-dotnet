@@ -16,7 +16,7 @@ namespace Elastic.Apm.Tests.Utilities
 		private static readonly Lazy<string> _agentZip = new Lazy<string>(FindVersionedAgentZip);
 		private static string FindSolutionRoot()
 		{
-			var solutionFileName = "ElasticApmAgent.sln";
+			var solutionFileName = "ElasticApmAgent.slnx";
 			var currentDirectory = Directory.GetCurrentDirectory();
 			var candidateDirectory = new DirectoryInfo(currentDirectory);
 			do

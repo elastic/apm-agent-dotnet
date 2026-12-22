@@ -14,7 +14,7 @@ using Elastic.Apm.Tests.Utilities;
 using Elastic.Apm.Tests.Utilities.XUnit;
 using FluentAssertions;
 using RichardSzalay.MockHttp;
-using TechTalk.SpecFlow;
+using Reqnroll;
 using Xunit.Abstractions;
 
 using static Elastic.Apm.BackendComm.BackendCommUtils.ApmServerEndpoints;

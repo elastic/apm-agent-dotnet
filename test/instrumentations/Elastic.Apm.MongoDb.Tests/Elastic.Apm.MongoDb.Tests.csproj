@@ -4,7 +4,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MongoDB.Driver" />
+    <PackageReference Include="MongoDB.Driver" VersionOverride="$(MongoDriverTestVersion)" />
     <PackageReference Include="Testcontainers.MongoDb" />
   </ItemGroup>
 

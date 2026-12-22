@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    System.Private.Uri 4.3.0 (GHSA-5f2m-466j-3848, GHSA-xhfc-gr8f-ffwc, GHSA-x5qj-9vmx-7g6g) is reached through the
+    legacy System.Runtime 4.3.0 chain (runtime.any.System.Runtime) whenever the restore includes a runtime graph.
+    That happens for explicit runtime identifiers and for executables, where the SDK adds its own identifier.
+
+    Pin the fixed version for projects that we do not ship as NuGet packages. Packable projects are excluded
+    because a pin would become a dependency of the package. Projects that target net10.0 or later are excluded
+    because the SDK enables package pruning for all their target frameworks. Pruning already removes the package
+    from the graph, and the pin would raise NU1510.
+  -->
+  <ItemGroup Condition="'$(IsPackable)' != 'true' and '$(TargetFramework)' != '' and !$(TargetFrameworks.Contains('net10.')) and !$(TargetFrameworks.Contains('net11.')) and !$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">
+    <PackageReference Include="System.Private.Uri" />
+  </ItemGroup>
+</Project>

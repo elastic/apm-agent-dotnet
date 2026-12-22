@@ -26,7 +26,7 @@ module Paths =
     let NugetOutput = sprintf "%s/_packages" PublishOutputFolder
     
     /// All .NET Core and .NET Framework projects
-    let Solution = "ElasticApmAgent.sln"
+    let Solution = "ElasticApmAgent.slnx"
     
     let Keys keyFile = sprintf "%s/%s" BuildFolder keyFile
     let private Src folder = sprintf "%s/%s" SrcFolder folder

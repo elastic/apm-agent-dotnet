@@ -25,6 +25,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Bullseye" />
+    <PackageReference Include="FSharp.Core" />
     <PackageReference Include="System.CommandLine" />
 
     <PackageReference Include="Fake.Core.Environment" />

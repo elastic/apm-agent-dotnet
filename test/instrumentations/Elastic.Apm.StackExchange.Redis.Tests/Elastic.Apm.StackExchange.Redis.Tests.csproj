@@ -7,7 +7,7 @@
 
   <ItemGroup>
     <PackageReference Include="Moq"/>
-    <PackageReference Include="StackExchange.Redis" />
+    <PackageReference Include="StackExchange.Redis" VersionOverride="$(StackExchangeRedisTestVersion)" />
     <PackageReference Include="Proc" />
     <PackageReference Include="Testcontainers.Redis" />
   </ItemGroup>

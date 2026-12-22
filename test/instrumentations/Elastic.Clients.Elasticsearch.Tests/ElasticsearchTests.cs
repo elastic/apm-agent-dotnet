@@ -259,11 +259,11 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 	private async Task SearchDocumentAsync()
 	{
 		var response = await _client.SearchAsync<Tweet>(s => s
-			.Index("my-tweet-index")
+			.Indices("my-tweet-index")
 			.From(0)
 			.Size(1)
 			.Query(q => q
-				.Term(t => t.Id, 1)
+				.Term(t => t.Field(tweet => tweet.Id).Value(1))
 			)
 		);
 

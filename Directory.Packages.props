@@ -23,99 +23,101 @@
     <NetFxPlatformPackageVersion>8.0.1</NetFxPlatformPackageVersion>
     <!-- net10.0: the in-box line of the runtime (DiagnosticSource, PerformanceCounter, Microsoft.Extensions.*). -->
     <Net10PlatformPackageVersion>10.0.11</Net10PlatformPackageVersion>
+    <!-- Newest in the documented range, for the test projects only. The central version stays at the version the shipped project references. -->
+    <MongoDriverTestVersion>3.14.2</MongoDriverTestVersion>
+    <StackExchangeRedisTestVersion>2.13.26</StackExchangeRedisTestVersion>
   </PropertyGroup>
   <ItemGroup>
-    <GlobalPackageReference Include="MinVer" Version="6.0.0" PrivateAssets="All" />
+    <GlobalPackageReference Include="MinVer" Version="8.0.0" PrivateAssets="All" />
     <GlobalPackageReference Condition="'$(TargetFramework)' == 'net462'" Include="Microsoft.NETFramework.ReferenceAssemblies.net462" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
   <!-- Community Packages -->
   <ItemGroup>
-    <PackageVersion Include="AngleSharp" Version="1.5.2" />
-    <PackageVersion Include="AngleSharp.Io" Version="1.0.0" />
-    <PackageVersion Include="Antlr3.Runtime" Version="3.5.1" />
-    <PackageVersion Include="Azure.Messaging.ServiceBus" Version="7.0.0" />
-    <PackageVersion Include="Azure.Storage.Blobs" Version="12.13.0" />
-    <PackageVersion Include="Azure.Storage.Files.Shares" Version="12.7.0" />
-    <PackageVersion Include="Azure.Storage.Queues" Version="12.11.0" />
-    <PackageVersion Include="BenchmarkDotNet" Version="0.13.5" />
-    <PackageVersion Include="Bullseye" Version="3.5.0" />
-    <PackageVersion Include="CommandLineParser" Version="2.6.0" />
-    <PackageVersion Include="Confluent.Kafka" Version="2.11.1" />
-    <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="8.12.0" />
-    <PackageVersion Include="Elastic.CommonSchema.BenchmarkDotNetExporter" Version="1.5.0" />
+    <PackageVersion Include="AngleSharp" Version="1.11.3" />
+    <PackageVersion Include="AngleSharp.Io" Version="1.4.0" />
+    <PackageVersion Include="Azure.Identity" Version="1.21.0" />
+    <PackageVersion Include="Azure.Messaging.ServiceBus" Version="7.21.0" />
+    <PackageVersion Include="Azure.Storage.Blobs" Version="12.30.2" />
+    <PackageVersion Include="Azure.Storage.Files.Shares" Version="12.28.1" />
+    <PackageVersion Include="Azure.Storage.Queues" Version="12.28.2" />
+    <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageVersion Include="Bullseye" Version="6.3.0" />
+    <PackageVersion Include="CommandLineParser" Version="2.9.1" />
+    <PackageVersion Include="Confluent.Kafka" Version="2.16.0" />
+    <PackageVersion Include="Elastic.Clients.Elasticsearch" Version="9.6.2" />
     <PackageVersion Include="Elasticsearch.Net" Version="7.17.5" />
-    <PackageVersion Include="Elasticsearch.Net.VirtualizedCluster" Version="7.6.1" />
+    <PackageVersion Include="Elasticsearch.Net.VirtualizedCluster" Version="7.17.5" />
     <PackageVersion Include="EntityFramework" Version="6.5.2" PrivateAssets="All" />
-    <PackageVersion Include="Fake.Core.Environment" Version="6.1.0" />
-    <PackageVersion Include="Fake.Core.SemVer" Version="6.1.0" />
-    <PackageVersion Include="Fake.DotNet.MsBuild" Version="6.1.0" />
-    <PackageVersion Include="Fake.IO.FileSystem" Version="6.1.0" />
-    <PackageVersion Include="Fake.IO.Zip" Version="6.1.0" />
-    <PackageVersion Include="Fake.Tools.Git" Version="6.1.0" />
-    <PackageVersion Include="FluentAssertions" Version="7.0.0" />
+    <PackageVersion Include="FSharp.Core" Version="11.0.102" />
+    <PackageVersion Include="Fake.Core.Environment" Version="6.2.0" />
+    <PackageVersion Include="Fake.Core.SemVer" Version="6.2.0" />
+    <PackageVersion Include="Fake.DotNet.MsBuild" Version="6.2.0" />
+    <PackageVersion Include="Fake.IO.FileSystem" Version="6.2.0" />
+    <PackageVersion Include="Fake.IO.Zip" Version="6.2.0" />
+    <PackageVersion Include="Fake.Tools.Git" Version="6.2.0" />
+    <PackageVersion Include="FluentAssertions" Version="7.2.2" />
     <PackageVersion Include="FluentAssertions.Analyzers" Version="0.34.1" />
-    <PackageVersion Include="GitHubActionsTestLogger" Version="2.4.1" PrivateAssets="All" />
-    <PackageVersion Include="Google.Protobuf" Version="3.25.3" />
-    <PackageVersion Include="Grpc.AspNetCore" Version="2.61.0" />
-    <PackageVersion Include="Grpc.Net.ClientFactory" Version="2.61.0" />
-    <PackageVersion Include="Grpc.Tools" Version="2.62.0" PrivateAssets="All" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
-    <PackageVersion Include="JetBrains.Profiler.Api" Version="1.4.0" />
-    <PackageVersion Include="JunitXml.TestLogger" Version="4.1.0" PrivateAssets="All" />
+    <PackageVersion Include="GitHubActionsTestLogger" Version="3.0.6" PrivateAssets="All" />
+    <PackageVersion Include="Google.Protobuf" Version="3.37.1" />
+    <PackageVersion Include="Grpc.AspNetCore" Version="2.85.0" />
+    <PackageVersion Include="Grpc.Net.ClientFactory" Version="2.85.0" />
+    <PackageVersion Include="Grpc.Tools" Version="2.86.0" PrivateAssets="All" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+    <PackageVersion Include="JetBrains.Profiler.Api" Version="1.4.14" />
+    <PackageVersion Include="JunitXml.TestLogger" Version="8.1.0" PrivateAssets="All" />
     <PackageVersion Include="MongoDB.Driver" Version="3.9.0" />
-    <PackageVersion Include="Moq" Version="4.20.72" />
-    <PackageVersion Include="MySql.Data" Version="8.0.32.1" />
+    <PackageVersion Include="Moq" Version="4.21.0" />
+    <PackageVersion Include="MySql.Data" Version="8.4.0" />
     <PackageVersion Include="MySql.EntityFrameworkCore" Version="8.0.11" />
     <PackageVersion Include="NEST" Version="7.17.5" />
-    <PackageVersion Include="NJsonSchema" Version="10.2.2" />
-    <PackageVersion Include="NLog" Version="4.6.8" />
+    <PackageVersion Include="NJsonSchema" Version="10.9.0" />
+    <PackageVersion Include="NLog" Version="6.2.2" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageVersion Include="Nullean.VsTest.Pretty.TestLogger" Version="0.4.0" PrivateAssets="All" />
-    <PackageVersion Include="Octokit" Version="0.41.0" />
+    <PackageVersion Include="Nullean.VsTest.Pretty.TestLogger" Version="0.11.0" PrivateAssets="All" />
+    <PackageVersion Include="Octokit" Version="14.0.0" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.19.1" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.19.0" />
-    <PackageVersion Include="Oracle.ManagedDataAccess" Version="21.17.0" />
-    <PackageVersion Include="Oracle.ManagedDataAccess.Core" Version="3.21.170" />
-    <PackageVersion Include="Polly" Version="7.2.1" />
-    <PackageVersion Include="Proc" Version="0.9.0" />
+    <PackageVersion Include="Oracle.ManagedDataAccess" Version="21.24.0" />
+    <PackageVersion Include="Oracle.ManagedDataAccess.Core" Version="3.21.241" />
+    <PackageVersion Include="Proc" Version="0.22.1" />
     <PackageVersion Include="RabbitMQ.Client" Version="6.8.1" />
-    <PackageVersion Include="RichardSzalay.MockHttp" Version="6.0.0" />
-    <PackageVersion Include="SQLite.CodeFirst" Version="1.5.3.29" />
-    <PackageVersion Include="SharpZipLib" Version="1.3.3" />
-    <PackageVersion Include="SpecFlow.Tools.MsBuild.Generation" Version="3.9.40" />
-    <PackageVersion Include="SpecFlow.xUnit" Version="3.9.40" />
+    <PackageVersion Include="Reqnroll.Tools.MsBuild.Generation" Version="3.3.4" />
+    <PackageVersion Include="Reqnroll.xUnit" Version="3.3.4" />
+    <PackageVersion Include="RichardSzalay.MockHttp" Version="7.1.0" />
+    <PackageVersion Include="SQLite.CodeFirst" Version="1.8.0" />
+    <PackageVersion Include="SharpZipLib" Version="1.4.2" />
     <PackageVersion Include="StackExchange.Redis" Version="2.7.20" />
-    <PackageVersion Include="Swashbuckle.AspNetCore" Version="6.5.0" />
-    <PackageVersion Include="Testcontainers.Elasticsearch" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.Kafka" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.MongoDb" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.MsSql" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.MySql" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.Oracle" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.RabbitMq" Version="4.14.0" />
-    <PackageVersion Include="Testcontainers.Redis" Version="4.14.0" />
-    <PackageVersion Include="YamlDotNet" Version="11.2.1" />
-    <PackageVersion Include="xunit" Version="2.9.2" />
+    <PackageVersion Include="Swashbuckle.AspNetCore" Version="10.3.1" />
+    <PackageVersion Include="Testcontainers.Elasticsearch" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.Kafka" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.MongoDb" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.MsSql" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.MySql" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.Oracle" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.RabbitMq" Version="4.17.0" />
+    <PackageVersion Include="Testcontainers.Redis" Version="4.17.0" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="All" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
   </ItemGroup>
   <!-- Microsoft/System packages -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.AspNet.Identity.EntityFramework" Version="2.2.3" />
+    <PackageVersion Include="Microsoft.AspNet.Identity.EntityFramework" Version="2.2.4" />
     <PackageVersion Include="Microsoft.AspNet.Identity.Owin" Version="2.2.4" />
-    <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.2.4" />
-    <PackageVersion Include="Microsoft.AspNet.TelemetryCorrelation" Version="1.0.7" />
-    <PackageVersion Include="Microsoft.AspNet.Web.Optimization" Version="1.1.3" />
-    <PackageVersion Include="Microsoft.AspNet.WebApi" Version="5.2.4" />
+    <PackageVersion Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
+    <PackageVersion Include="Microsoft.AspNet.TelemetryCorrelation" Version="1.0.8" />
+    <PackageVersion Include="Microsoft.AspNet.WebApi" Version="5.3.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.1.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Http" Version="2.1.34" />
     <PackageVersion Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.1.1" />
     <PackageVersion Include="Microsoft.AspNetCore.Http.Extensions" Version="2.1.21" />
-    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.10" />
-    <PackageVersion Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.2" />
-    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.10" />
-    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="8.0.2" />
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.34" />
+    <PackageVersion Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.34" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.34" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="8.0.34" />
     <PackageVersion Include="Microsoft.AspNetCore.Routing.Abstractions" Version="2.2.0" />
-    <PackageVersion Include="Microsoft.Azure.Cosmos" Version="3.0.0" />
+    <PackageVersion Include="Microsoft.Azure.Cosmos" Version="3.65.0" />
     <PackageVersion Include="Microsoft.Azure.DocumentDB.Core" Version="2.22.0" />
     <PackageVersion Include="Microsoft.Azure.Functions.Extensions" Version="1.1.0" />
     <PackageVersion Include="Microsoft.Azure.Functions.Worker" Version="2.0.0" />
@@ -123,14 +125,14 @@
     <PackageVersion Include="Microsoft.Azure.Functions.Worker.Extensions.Http" Version="3.2.0" />
     <PackageVersion Include="Microsoft.Azure.Functions.Worker.Sdk" Version="2.0.0" />
     <PackageVersion Include="Microsoft.Azure.Functions.Worker.Extensions.Http.AspNetCore" Version="2.0.0" />
-    <PackageVersion Include="Microsoft.Azure.ServiceBus" Version="3.0.0" />
-    <PackageVersion Include="Microsoft.Azure.Storage.Blob" Version="11.2.2" />
+    <PackageVersion Include="Microsoft.Azure.ServiceBus" Version="3.4.0" />
+    <PackageVersion Include="Microsoft.Azure.Storage.Blob" Version="11.2.3" />
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageVersion Include="Microsoft.Data.SqlClient" Version="5.1.9" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="8.0.30" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="5.2.3" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="8.0.34" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.2" PrivateAssets="All" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.30" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.30" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.34" />
     <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="8.0.1" />
     <PackageVersion Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.UserSecrets" Version="8.0.1" />
@@ -141,20 +143,21 @@
     <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.2" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Configuration" Version="8.0.1" />
     <PackageVersion Include="Microsoft.NET.Sdk.Functions" Version="4.6.0" />
-    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
-    <PackageVersion Include="Microsoft.Owin.Host.SystemWeb" Version="4.2.2" />
-    <PackageVersion Include="Microsoft.Owin.Security.Cookies" Version="4.2.2" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="Microsoft.Owin.Host.SystemWeb" Version="4.2.3" />
+    <PackageVersion Include="Microsoft.Owin.Security.Cookies" Version="4.2.3" />
     <PackageVersion Include="Microsoft.Web.Administration" Version="11.1.0" />
     <PackageVersion Include="MicrosoftAspNetCore.Http" Version="2.1.22" />
-    <PackageVersion Include="System.CommandLine" Version="2.0.0-beta1.20427.1" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
     <PackageVersion Include="System.Data.SQLite" Version="1.0.112" />
-    <PackageVersion Include="System.Data.SqlClient" Version="4.8.6" />
+    <PackageVersion Include="System.Data.SqlClient" Version="4.9.1" />
     <PackageVersion Include="System.Diagnostics.DiagnosticSource" Version="8.0.1" />
     <PackageVersion Include="System.Drawing.Common" Version="4.7.2" />
     <PackageVersion Include="System.Text.Encodings.Web" Version="8.0.0" />
     <PackageVersion Include="System.Diagnostics.PerformanceCounter" Version="8.0.1" />
     <PackageVersion Include="System.IO.FileSystem.AccessControl" Version="4.7.0" />
     <PackageVersion Include="System.Net.Http" Version="4.3.4" />
+    <PackageVersion Include="System.Private.Uri" Version="4.3.2" />
     <PackageVersion Include="System.Reflection.Emit" Version="4.3.0" />
     <PackageVersion Include="System.Reflection.Emit.Lightweight" Version="4.3.0" />
     <PackageVersion Include="System.Reflection.Metadata" Version="8.0.1" />
@@ -162,10 +165,13 @@
     <PackageVersion Include="System.Runtime.Loader" Version="4.3.0" />
     <PackageVersion Include="System.ServiceModel.Primitives" Version="4.5.3" />
     <PackageVersion Include="System.Text.RegularExpressions" Version="4.3.1" />
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="System.Threading.Tasks.Dataflow" Version="8.0.1" />
     <PackageVersion Include="System.Threading.Tasks.Extensions" Version="4.5.4" />
-    <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="6.34.0" />
-    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="6.34.0" />
+    <PackageVersion Include="Microsoft.Identity.Client" Version="4.94.0" />
+    <PackageVersion Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.94.0" />
+    <PackageVersion Include="Microsoft.IdentityModel.JsonWebTokens" Version="6.36.0" />
+    <PackageVersion Include="System.IdentityModel.Tokens.Jwt" Version="6.36.0" />
     <PackageVersion Include="System.ValueTuple" Version="4.6.2" />
   </ItemGroup>
 </Project>

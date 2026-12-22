@@ -10,6 +10,11 @@
     <PackageReference Include="Testcontainers.MsSql" />
   </ItemGroup>
 
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net462' ">
+    <!-- Testcontainers.MsSql -> SSH.NET 2026.0.0 brings a vulnerable Microsoft.Bcl.Cryptography on net462 -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="$(SrcInstrumentations)\Elastic.Apm.EntityFramework6\Elastic.Apm.EntityFramework6.csproj" />
     <ProjectReference Include="$(SolutionRoot)\test\Elastic.Apm.Tests.Utilities\Elastic.Apm.Tests.Utilities.csproj" />

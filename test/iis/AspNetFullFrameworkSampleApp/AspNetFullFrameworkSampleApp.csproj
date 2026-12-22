@@ -84,14 +84,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Antlr3.Runtime" />
     <PackageReference Include="EntityFramework" />
     <PackageReference Include="Microsoft.AspNet.Identity.EntityFramework" />
     <PackageReference Include="Microsoft.AspNet.Identity.Owin" />
     <PackageReference Include="Microsoft.AspNet.Mvc" />
     <PackageReference Include="Microsoft.AspNet.TelemetryCorrelation" />
     <PackageReference Include="Microsoft.AspNet.WebApi" />
-    <PackageReference Include="Microsoft.AspNet.Web.Optimization" />
     <PackageReference Include="Microsoft.Owin.Host.SystemWeb" />
     <PackageReference Include="Microsoft.Owin.Security.Cookies" />
     <PackageReference Include="Newtonsoft.Json" />
@@ -127,7 +125,6 @@
   <ItemGroup>
     <Compile Include="Consts.cs" />
     <Compile Include="App_Start\ApmLoggerToNLog.cs" />
-    <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\LoggingConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />

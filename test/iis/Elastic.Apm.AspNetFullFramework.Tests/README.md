@@ -59,7 +59,7 @@ Another approach is to set environment variable just for the current session of 
 The steps are:
 1. Start a console (for example `cmd.exe`). **Make sure to use `Run as administrator`**
 2. Set the environment variable by executing `set ELASTIC_APM_TESTS_FULL_FRAMEWORK_ENABLED=true`
-3. Start an IDE (for example `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\Common7\IDE\devenv.exe"`) or run tests directly at the console via command `dotnet.exe test test\Elastic.Apm.AspNetFullFramework.Tests -v n -r target -d target\diag.log --no-build` (assumes that the current directory is the root of the solution - the directory with `ElasticApmAgent.sln`)    
+3. Start an IDE (for example `"C:\Program Files (x86)\Microsoft Visual Studio\2017\Enterprise\Common7\IDE\devenv.exe"`) or run tests directly at the console via command `dotnet.exe test test\Elastic.Apm.AspNetFullFramework.Tests -v n -r target -d target\diag.log --no-build` (assumes that the current directory is the root of the solution - the directory with `ElasticApmAgent.slnx`)
 
 # Troubleshooting
 

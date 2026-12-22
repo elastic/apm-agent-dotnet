@@ -362,3 +362,6 @@ __blobstorage__
 
 # C# Dev Kit
 *.lscache
+
+# Serena MCP
+.serena/

@@ -70,11 +70,7 @@ namespace AspNetFullFrameworkSampleApp
 			private static readonly string[] EndOfLineCharSequences = { "\r\n", "\n", "\r" };
 			private readonly string _prefix;
 
-			internal PrefixingTraceTarget(string prefix = "")
-			{
-				_prefix = prefix;
-				OptimizeBufferReuse = true;
-			}
+			internal PrefixingTraceTarget(string prefix = "") => _prefix = prefix;
 
 			protected override void Write(LogEventInfo logEvent)
 			{

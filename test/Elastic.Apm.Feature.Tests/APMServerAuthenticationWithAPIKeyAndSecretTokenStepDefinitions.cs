@@ -5,7 +5,7 @@
 
 using System.Threading.Tasks;
 using Elastic.Apm.Feature.Tests.FeatureContexts;
-using TechTalk.SpecFlow;
+using Reqnroll;
 
 namespace Elastic.Apm.Feature.Tests
 {

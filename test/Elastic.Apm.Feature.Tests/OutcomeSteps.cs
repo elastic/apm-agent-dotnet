@@ -11,14 +11,14 @@ using Elastic.Apm.Tests.Utilities;
 using Elastic.Apm.Tests.Utilities.XUnit;
 using FluentAssertions;
 using RichardSzalay.MockHttp;
-using TechTalk.SpecFlow;
+using Reqnroll;
 using Xunit;
 using Xunit.Abstractions;
 using static Elastic.Apm.BackendComm.BackendCommUtils.ApmServerEndpoints;
 using MockHttpMessageHandler = RichardSzalay.MockHttp.MockHttpMessageHandler;
 
 
-// SpecFlow isn't designed for parallel test execution, so we just turn it off. More: https://docs.specflow.org/projects/specflow/en/latest/Execution/Parallel-Execution.html
+// Reqnroll isn't designed for parallel test execution, so we just turn it off. More: https://docs.reqnroll.net/latest/Execution/Parallel-Execution.html
 [assembly: CollectionBehavior(DisableTestParallelization = true)]
 
 namespace Elastic.Apm.Feature.Tests
