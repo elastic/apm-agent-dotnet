@@ -994,6 +994,8 @@ namespace Elastic.Apm.Tests
 			activity.AddBaggage("lineBreak", "line1\r\nline2");
 			activity.AddBaggage("delimiters", "a,b;c=d");
 			activity.AddBaggage("safe", "value-1.0");
+			activity.AddBaggage("allowed", "!#$&'()*+-./:<=>?@[]^_`{|}~");
+			activity.AddBaggage("percent", "100%");
 			activity.Start();
 
 			using (agent.Subscribe(subscriber))
@@ -1005,7 +1007,12 @@ namespace Elastic.Apm.Tests
 			mockPayloadSender.FirstSpan.Context.Http.Should().NotBeNull();
 			baggageHeader.Split(',')
 				.Should()
-				.BeEquivalentTo("lineBreak=line1%0D%0Aline2", "delimiters=a%2Cb%3Bc%3Dd", "safe=value-1.0");
+				.BeEquivalentTo(
+					"lineBreak=line1%0D%0Aline2",
+					"delimiters=a%2Cb%3Bc=d",
+					"safe=value-1.0",
+					"allowed=!#$&'()*+-./:<=>?@[]^_`{|}~",
+					"percent=100%25");
 		}
 
 		/// <summary>

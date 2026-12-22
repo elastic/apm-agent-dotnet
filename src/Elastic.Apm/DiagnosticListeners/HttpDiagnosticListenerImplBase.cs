@@ -264,11 +264,39 @@ namespace Elastic.Apm.DiagnosticListeners
 						sb.Append(",");
 					// Activity.Baggage holds decoded values, which can contain characters that are
 					// not allowed in a header (CR, LF) or that delimit baggage entries.
-					sb.Append($"{Uri.EscapeDataString(item.Key)}={Uri.EscapeDataString(item.Value ?? string.Empty)}");
+					sb.Append($"{EncodeBaggageText(item.Key, isKey: true)}={EncodeBaggageText(item.Value ?? string.Empty, isKey: false)}");
 				}
 				RequestHeadersAdd(request, BaggageHeaderName, sb.ToString());
 			}
 		}
+
+		/// <summary>
+		/// Percent-encodes the characters a baggage key or value may not carry, as the W3C baggage
+		/// specification (https://www.w3.org/TR/baggage/) requires. Other characters the specification
+		/// allows are left as they are, which <see cref="Uri.EscapeDataString(string)"/> would not do.
+		/// A literal '%' is encoded too, so a receiver decodes the text back to what was sent.
+		/// </summary>
+		private static string EncodeBaggageText(string text, bool isKey)
+		{
+			var bytes = Encoding.UTF8.GetBytes(text);
+			var encoded = new StringBuilder(bytes.Length);
+			foreach (var b in bytes)
+			{
+				if (b != (byte)'%' && (isKey ? IsBaggageKeyOctet(b) : IsBaggageValueOctet(b)))
+					encoded.Append((char)b);
+				else
+					encoded.Append('%').Append(b.ToString("X2"));
+			}
+			return encoded.ToString();
+		}
+
+		// A baggage key is an RFC 7230 token: ALPHA, DIGIT and "!#$%&'*+-.^_`|~".
+		private static bool IsBaggageKeyOctet(byte b) =>
+			(b >= 'a' && b <= 'z') || (b >= 'A' && b <= 'Z') || (b >= '0' && b <= '9') || "!#$%&'*+-.^_`|~".IndexOf((char)b) >= 0;
+
+		// A baggage-octet: %x21 / %x23-2B / %x2D-3A / %x3C-5B / %x5D-7E. Excludes space, '"', ',', ';' and '\'.
+		private static bool IsBaggageValueOctet(byte b) =>
+			b == 0x21 || (b >= 0x23 && b <= 0x2B) || (b >= 0x2D && b <= 0x3A) || (b >= 0x3C && b <= 0x5B) || (b >= 0x5D && b <= 0x7E);
 
 		private void ProcessStopEvent(object eventValue, TRequest request, Uri requestUrl)
 		{
