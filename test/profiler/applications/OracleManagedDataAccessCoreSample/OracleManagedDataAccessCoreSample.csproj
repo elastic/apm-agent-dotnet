@@ -14,4 +14,10 @@
     <ProjectReference Include="..\Elastic.Apm.AdoNet\Elastic.Apm.AdoNet.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- System.Text.Json 10.0.0-10.0.10 has a high severity advisory; the newest SDK versions require a version in that range -->
+    <PackageReference Include="System.Text.Json" />
+    <!-- Microsoft.Bcl.Cryptography 10.0.13 has a high severity advisory -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
 </Project>

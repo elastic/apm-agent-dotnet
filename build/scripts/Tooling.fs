@@ -67,4 +67,4 @@ module Tooling =
     let Diff args =
         restoreDotnetTools.Force()    
         let args = args |> String.concat " "
-        DotNet.Exec ["assembly-differ"; args]
+        DotNet.Exec ["assembly-differ"; "diff"; args]

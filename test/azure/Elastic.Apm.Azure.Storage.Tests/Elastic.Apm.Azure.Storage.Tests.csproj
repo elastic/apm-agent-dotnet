@@ -20,4 +20,8 @@
     <ProjectReference Include="$(SrcAzure)\Elastic.Apm.Azure.Storage\Elastic.Apm.Azure.Storage.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- System.Text.Json 10.0.0-10.0.10 has a high severity advisory; the newest SDK versions require a version in that range -->
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
 </Project>

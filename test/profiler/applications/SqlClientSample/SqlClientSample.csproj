@@ -1,8 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <SqlVersion Condition="'$(SqlVersion)'==''">4.8.6</SqlVersion>
+    <SqlVersion Condition="'$(SqlVersion)'==''">4.9.1</SqlVersion>
     <OutputType>Exe</OutputType>
+    <!-- This sample intentionally uses the legacy System.Data.SqlClient, which 4.9.x marks obsolete -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
     <TargetFrameworks>net462;net8.0</TargetFrameworks>
   </PropertyGroup>
 

@@ -17,4 +17,14 @@
     <PackageReference Include="Testcontainers.MsSql" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Microsoft.Data.SqlClient -> Azure.Identity 1.12.1 -> Microsoft.Identity.Client 4.76.0, which is deprecated for critical bugs -->
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="Microsoft.Identity.Client" />
+    <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- System.Text.Json 10.0.0-10.0.10 has a high severity advisory; the newest SDK versions require a version in that range -->
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
 </Project>

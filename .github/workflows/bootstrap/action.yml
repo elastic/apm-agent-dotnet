@@ -48,12 +48,15 @@ runs:
           8.0.x
           9.0.x
           10.0.x
+          11.0.x
 
     - id: dotnet
       shell: bash
       run: |
         dotnet --list-sdks
         dotnet --version
+        # NOTE: tool order in dotnet-tools.json matters (minver-cli must stay first).
+        # Works around https://github.com/dotnet/sdk/issues/53783 (cold-cache restore misattributes commands).
         dotnet tool restore
         AGENT_VERSION=$(dotnet minver -t=v -p=canary.0 -v=e)
         echo "Version Number: ${AGENT_VERSION}"

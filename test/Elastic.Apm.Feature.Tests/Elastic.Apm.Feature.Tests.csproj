@@ -7,8 +7,10 @@
 
   <ItemGroup>
     <PackageReference Include="RichardSzalay.MockHttp" />
-    <PackageReference Include="SpecFlow.Tools.MsBuild.Generation" />
-    <PackageReference Include="SpecFlow.xUnit" />
+    <!-- Used directly by the step definitions. It was previously only available through the SpecFlow dependency chain. -->
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="Reqnroll.Tools.MsBuild.Generation" />
+    <PackageReference Include="Reqnroll.xUnit" />
   </ItemGroup>
 
   <ItemGroup>

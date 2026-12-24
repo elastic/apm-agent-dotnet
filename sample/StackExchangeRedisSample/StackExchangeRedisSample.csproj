@@ -6,7 +6,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="StackExchange.Redis" />
+      <PackageReference Include="StackExchange.Redis" VersionOverride="$(StackExchangeRedisTestVersion)" />
       <PackageReference Include="Testcontainers.Redis" />
     </ItemGroup>
   

@@ -54,7 +54,7 @@ namespace Elastic.Apm.Specification
 
 		static Validator()
 		{
-			var solutionFileName = "ElasticApmAgent.sln";
+			var solutionFileName = "ElasticApmAgent.slnx";
 			var currentDirectory = Directory.GetCurrentDirectory();
 			var candidateDirectory = new DirectoryInfo(currentDirectory);
 			do

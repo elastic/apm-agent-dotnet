@@ -6,6 +6,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup Condition=" '$(TargetFramework)' == 'net462' ">
+    <!-- AppSettingsTests uses System.Configuration, which was previously referenced only through the test logger's dependencies -->
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="$(SolutionRoot)\src\Elastic.Apm\Elastic.Apm.csproj"/>
   </ItemGroup>

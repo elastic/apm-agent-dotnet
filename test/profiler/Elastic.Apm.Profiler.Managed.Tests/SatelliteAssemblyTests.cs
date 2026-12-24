@@ -58,7 +58,8 @@ public class SatelliteAssemblyTests
 				});
 		}
 
-		builder.ToString().Should().Contain("AssemblyLoadFinished: name=FSharp.Core.resources, version=6.0.0.0, culture=de");
+		// the version of the FSharp.Core satellite assembly follows the FSharp.Core major version, so do not pin it
+		builder.ToString().Should().MatchRegex(@"AssemblyLoadFinished: name=FSharp\.Core\.resources, version=\d+\.0\.0\.0, culture=de");
 		await apmServer.StopAsync();
 	}
 }

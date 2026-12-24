@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <IsPackable>false</IsPackable>
+    <!-- These tests intentionally exercise the legacy System.Data.SqlClient, which 4.9.x marks obsolete -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
     <!-- Don't run Roslyn analyzers as part of build. The StyleCop analyzers conflict with editorconfig -->
     <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
     <RunAnalyzersDuringLiveAnalysis>false</RunAnalyzersDuringLiveAnalysis>
@@ -29,4 +31,10 @@
     <Content Include="..\..\xunit.runner.json" Link="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- System.Text.Json 10.0.0-10.0.10 has a high severity advisory; the newest SDK versions require a version in that range -->
+    <PackageReference Include="System.Text.Json" />
+    <!-- Microsoft.Bcl.Cryptography 10.0.13 has a high severity advisory -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
 </Project>

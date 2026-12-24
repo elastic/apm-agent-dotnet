@@ -228,7 +228,7 @@ module Build =
             | TestSuite.Azure 
             | TestSuite.Integrations
             | TestSuite.Unit
-            | _ -> "ElasticApmAgent.sln"
+            | _ -> "ElasticApmAgent.slnx"
             
         //ensure we test all listed frameworks on windows (net462 and latest .NET version we support).
         let framework = if isWindows then None else Some "net8.0"

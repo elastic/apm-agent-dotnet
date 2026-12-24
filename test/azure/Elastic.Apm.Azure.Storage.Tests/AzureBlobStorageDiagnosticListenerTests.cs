@@ -127,7 +127,9 @@ namespace Elastic.Apm.Azure.Storage.Tests
 				var blobUploadResponse = await client.UploadAsync(stream);
 			});
 
-			AssertSpan("Upload", $"{scope.ContainerName}/{blobName}", count: 3);
+			// Azure.Core 1.36.0+ suppresses client activities nested in another Azure client activity, so the inner
+			// StageBlock and CommitBlockList operations no longer produce spans of their own
+			AssertSpan("Upload", $"{scope.ContainerName}/{blobName}");
 		}
 
 		[AzureCredentialsFact]
@@ -166,7 +168,9 @@ namespace Elastic.Apm.Azure.Storage.Tests
 				var downloadResponse = await client.DownloadToAsync(stream);
 			});
 
-			AssertSpan("Download", $"{scope.ContainerName}/{blobName}", count: 2);
+			// Azure.Core 1.36.0+ suppresses client activities nested in another Azure client activity, so the inner
+			// Download operations no longer produce spans of their own
+			AssertSpan("Download", $"{scope.ContainerName}/{blobName}");
 		}
 
 		[AzureCredentialsFact]

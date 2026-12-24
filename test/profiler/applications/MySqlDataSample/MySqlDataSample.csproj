@@ -15,4 +15,10 @@
     <ProjectReference Include="..\Elastic.Apm.AdoNet\Elastic.Apm.AdoNet.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- MySql.Data 8.4.0 brings System.Text.Json 7.0.1, which has a high severity advisory -->
+    <PackageReference Include="System.Text.Json" />
+    <!-- MySql.Data 8.4.0 brings BouncyCastle.Cryptography 2.2.1, which has a moderate severity advisory -->
+    <PackageReference Include="BouncyCastle.Cryptography" />
+  </ItemGroup>
 </Project>

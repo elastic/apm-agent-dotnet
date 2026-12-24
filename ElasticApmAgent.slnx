@@ -1,0 +1,145 @@
+<Solution>
+  <Folder Name="/benchmarks/">
+    <File Path="benchmarks/Directory.Build.props" />
+    <Project Path="benchmarks/Elastic.Apm.Benchmarks/Elastic.Apm.Benchmarks.csproj" />
+    <Project Path="benchmarks/Elastic.Apm.Profiling/Elastic.Apm.Profiling.csproj" />
+  </Folder>
+  <Folder Name="/sample/">
+    <File Path="sample/Directory.Build.props" />
+    <Project Path="sample/ApiSamples/ApiSamples.csproj" />
+    <Project Path="sample/Elastic.Apm.Azure.ServiceBus.Sample/Elastic.Apm.Azure.ServiceBus.Sample.csproj" />
+    <Project Path="sample/ElasticsearchSample/ElasticsearchSample.csproj" />
+    <Project Path="sample/HttpListenerSample/HttpListenerSample.csproj" />
+    <Project Path="sample/Sample.Microsoft.Data.SqlClient/Sample.Microsoft.Data.SqlClient.csproj" />
+    <Project Path="sample/StackExchangeRedisSample/StackExchangeRedisSample.csproj" />
+    <Project Path="sample/WebApiExample/WebApiExample.csproj" />
+    <Project Path="sample/WorkerServiceSample/WorkerServiceSample.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src/Directory.Build.props" />
+    <File Path="src/Directory.Build.targets" />
+    <Project Path="src/Elastic.Apm.Specification/Elastic.Apm.Specification.csproj" />
+    <Project Path="src/Elastic.Apm/Elastic.Apm.csproj" />
+  </Folder>
+  <Folder Name="/src/azure/">
+    <Project Path="src/azure/Elastic.Apm.Azure.CosmosDb/Elastic.Apm.Azure.CosmosDb.csproj" />
+    <Project Path="src/azure/Elastic.Apm.Azure.Functions/Elastic.Apm.Azure.Functions.csproj" />
+    <Project Path="src/azure/Elastic.Apm.Azure.ServiceBus/Elastic.Apm.Azure.ServiceBus.csproj" />
+    <Project Path="src/azure/Elastic.Apm.Azure.Storage/Elastic.Apm.Azure.Storage.csproj" />
+  </Folder>
+  <Folder Name="/src/instrumentations/">
+    <Project Path="src/instrumentations/Elastic.Apm.Elasticsearch/Elastic.Apm.Elasticsearch.csproj" />
+    <Project Path="src/instrumentations/Elastic.Apm.EntityFramework6/Elastic.Apm.EntityFramework6.csproj" />
+    <Project Path="src/instrumentations/Elastic.Apm.EntityFrameworkCore/Elastic.Apm.EntityFrameworkCore.csproj" />
+    <Project Path="src/instrumentations/Elastic.Apm.GrpcClient/Elastic.Apm.GrpcClient.csproj" />
+    <Project Path="src/instrumentations/Elastic.Apm.MongoDb/Elastic.Apm.MongoDb.csproj" />
+    <Project Path="src/instrumentations/Elastic.Apm.StackExchange.Redis/Elastic.Apm.StackExchange.Redis.csproj" />
+  </Folder>
+  <Folder Name="/src/integrations/">
+    <Project Path="src/integrations/Elastic.Apm.AspNetCore/Elastic.Apm.AspNetCore.csproj" />
+    <Project Path="src/integrations/Elastic.Apm.AspNetFullFramework/Elastic.Apm.AspNetFullFramework.csproj" />
+    <Project Path="src/integrations/Elastic.Apm.Extensions.Hosting/Elastic.Apm.Extensions.Hosting.csproj" />
+    <Project Path="src/integrations/Elastic.Apm.Extensions.Logging/Elastic.Apm.Extensions.Logging.csproj" />
+    <Project Path="src/integrations/Elastic.Apm.NetCoreAll/Elastic.Apm.NetCoreAll.csproj" />
+  </Folder>
+  <Folder Name="/src/profiler/">
+    <File Path="Cargo.toml" />
+    <File Path="Makefile.toml" />
+    <Project Path="src/profiler/Elastic.Apm.Profiler.IntegrationsGenerator/Elastic.Apm.Profiler.IntegrationsGenerator.csproj" />
+    <Project Path="src/profiler/Elastic.Apm.Profiler.Managed.Core/Elastic.Apm.Profiler.Managed.Core.csproj" />
+    <Project Path="src/profiler/Elastic.Apm.Profiler.Managed.Loader/Elastic.Apm.Profiler.Managed.Loader.csproj" />
+    <Project Path="src/profiler/Elastic.Apm.Profiler.Managed/Elastic.Apm.Profiler.Managed.csproj" />
+    <Project Path="src/profiler/elastic_apm_profiler/elastic_apm_profiler.csproj" />
+  </Folder>
+  <Folder Name="/src/startuphook/">
+    <Project Path="src/startuphook/Elastic.Apm.StartupHook.Loader/Elastic.Apm.StartupHook.Loader.csproj" />
+    <Project Path="src/startuphook/ElasticApmAgentStartupHook/ElasticApmAgentStartupHook.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <File Path="test/.runsettings" />
+    <File Path="test/Directory.Build.props" />
+    <File Path="test/xunit.runner.json" />
+    <Project Path="test/Elastic.Apm.Feature.Tests/Elastic.Apm.Feature.Tests.csproj" />
+    <Project Path="test/Elastic.Apm.Tests.MockApmServer/Elastic.Apm.Tests.MockApmServer.csproj" />
+    <Project Path="test/Elastic.Apm.Tests.Utilities/Elastic.Apm.Tests.Utilities.csproj" />
+    <Project Path="test/Elastic.Apm.Tests/Elastic.Apm.Tests.csproj" />
+  </Folder>
+  <Folder Name="/test/azure/">
+    <Project Path="test/azure/Elastic.Apm.Azure.CosmosDb.Tests/Elastic.Apm.Azure.CosmosDb.Tests.csproj" />
+    <Project Path="test/azure/Elastic.Apm.Azure.Functions.Tests/Elastic.Apm.Azure.Functions.Tests.csproj" />
+    <Project Path="test/azure/Elastic.Apm.Azure.ServiceBus.Tests/Elastic.Apm.Azure.ServiceBus.Tests.csproj" />
+    <Project Path="test/azure/Elastic.Apm.Azure.Storage.Tests/Elastic.Apm.Azure.Storage.Tests.csproj" />
+  </Folder>
+  <Folder Name="/test/azure/applications/">
+    <Project Path="test/azure/applications/Elastic.Apm.AzureFunctionApp.Core/Elastic.Apm.AzureFunctionApp.Core.csproj" />
+    <Project Path="test/azure/applications/Elastic.AzureFunctionApp.InProcess/Elastic.AzureFunctionApp.InProcess.csproj" />
+    <Project Path="test/azure/applications/Elastic.AzureFunctionApp.Isolated/Elastic.AzureFunctionApp.Isolated.csproj" />
+  </Folder>
+  <Folder Name="/test/iis/">
+    <Project Path="test/iis/AspNetFullFrameworkSampleApp/AspNetFullFrameworkSampleApp.csproj" />
+    <Project Path="test/iis/Elastic.Apm.AspNetFullFramework.Tests/Elastic.Apm.AspNetFullFramework.Tests.csproj" />
+    <Project Path="test/iis/Elastic.Apm.FullFramework.Tests/Elastic.Apm.FullFramework.Tests.csproj" />
+  </Folder>
+  <Folder Name="/test/instrumentations/">
+    <Project Path="test/instrumentations/Elastic.Apm.Docker.Tests/Elastic.Apm.Docker.Tests.csproj" />
+    <Project Path="test/instrumentations/Elastic.Apm.Elasticsearch.Tests/Elastic.Apm.Elasticsearch.Tests.csproj" />
+    <Project Path="test/instrumentations/Elastic.Apm.EntityFramework6.Tests/Elastic.Apm.EntityFramework6.Tests.csproj" />
+    <Project Path="test/instrumentations/Elastic.Apm.EntityFrameworkCore.Tests/Elastic.Apm.EntityFrameworkCore.Tests.csproj" />
+    <Project Path="test/instrumentations/Elastic.Apm.MongoDb.Tests/Elastic.Apm.MongoDb.Tests.csproj" />
+    <Project Path="test/instrumentations/Elastic.Apm.SqlClient.Tests/Elastic.Apm.SqlClient.Tests.csproj" />
+    <Project Path="test/instrumentations/Elastic.Apm.StackExchange.Redis.Tests/Elastic.Apm.StackExchange.Redis.Tests.csproj" />
+    <Project Path="test/instrumentations/Elastic.Clients.Elasticsearch.Tests/Elastic.Clients.Elasticsearch.Tests.csproj" />
+  </Folder>
+  <Folder Name="/test/instrumentations/grpc/">
+    <Project Path="test/instrumentations/grpc/Elastic.Apm.Grpc.Tests/Elastic.Apm.Grpc.Tests.csproj" />
+    <Project Path="test/instrumentations/grpc/GrpcClientSample/GrpcClientSample.csproj" />
+    <Project Path="test/instrumentations/grpc/GrpcServiceSample/GrpcServiceSample.csproj" />
+  </Folder>
+  <Folder Name="/test/integrations/">
+    <Project Path="test/integrations/Elastic.Apm.AspNetCore.Static.Tests/Elastic.Apm.AspNetCore.Static.Tests.csproj" />
+    <Project Path="test/integrations/Elastic.Apm.AspNetCore.Tests/Elastic.Apm.AspNetCore.Tests.csproj" />
+    <Project Path="test/integrations/Elastic.Apm.Extensions.Hosting.Tests/Elastic.Apm.Extensions.Hosting.Tests.csproj" />
+    <Project Path="test/integrations/Elastic.Apm.Extensions.Logging.Tests/Elastic.Apm.Extensions.Logging.Tests.csproj" />
+    <Project Path="test/integrations/Elastic.Apm.Extensions.Tests.Shared/Elastic.Apm.Extensions.Tests.Shared.csproj" />
+    <Project Path="test/integrations/Elastic.Apm.StaticExplicitInitialization.Tests/Elastic.Apm.StaticExplicitInitialization.Tests.csproj" />
+    <Project Path="test/integrations/Elastic.Apm.StaticImplicitInitialization.Tests/Elastic.Apm.StaticImplicitInitialization.Tests.csproj" />
+  </Folder>
+  <Folder Name="/test/integrations/applications/">
+    <Project Path="test/integrations/applications/HostingTestApp/HostingTestApp.csproj" />
+    <Project Path="test/integrations/applications/SampleAspNetCoreApp/SampleAspNetCoreApp.csproj" />
+    <Project Path="test/integrations/applications/SampleConsoleNetCoreApp/SampleConsoleNetCoreApp.csproj" />
+    <Project Path="test/integrations/applications/WebApiSample/WebApiSample.csproj" />
+  </Folder>
+  <Folder Name="/test/opentelemetry/">
+    <Project Path="test/opentelemetry/Elastic.Apm.OpenTelemetry.Tests/Elastic.Apm.OpenTelemetry.Tests.csproj" />
+    <Project Path="test/opentelemetry/OpenTelemetrySample/OpenTelemetrySample.csproj" />
+  </Folder>
+  <Folder Name="/test/profiler/">
+    <Project Path="test/profiler/Elastic.Apm.Profiler.Image.Tests/Elastic.Apm.Profiler.Image.Tests.csproj" />
+    <Project Path="test/profiler/Elastic.Apm.Profiler.Managed.Tests/Elastic.Apm.Profiler.Managed.Tests.csproj" />
+  </Folder>
+  <Folder Name="/test/profiler/applications/">
+    <Project Path="test/profiler/applications/Elastic.Apm.AdoNet.NetStandard/Elastic.Apm.AdoNet.NetStandard.csproj" />
+    <Project Path="test/profiler/applications/Elastic.Apm.AdoNet/Elastic.Apm.AdoNet.csproj" />
+    <Project Path="test/profiler/applications/KafkaSample/KafkaSample.csproj" />
+    <Project Path="test/profiler/applications/MySqlDataSample/MySqlDataSample.csproj" />
+    <Project Path="test/profiler/applications/NpgsqlSample/NpgsqlSample.csproj" />
+    <Project Path="test/profiler/applications/OracleManagedDataAccessCoreSample/OracleManagedDataAccessCoreSample.csproj" />
+    <Project Path="test/profiler/applications/OracleManagedDataAccessSample/OracleManagedDataAccessSample.csproj" />
+    <Project Path="test/profiler/applications/RabbitMqSample/RabbitMqSample.csproj" />
+    <Project Path="test/profiler/applications/SatelliteAssemblySample/SatelliteAssemblySample.csproj" />
+    <Project Path="test/profiler/applications/SqlClientSample/SqlClientSample.csproj" />
+    <Project Path="test/profiler/applications/SqliteSample/SqliteSample.csproj" />
+  </Folder>
+  <Folder Name="/test/startuphook/">
+    <Project Path="test/startuphook/Elastic.Apm.StartupHook.Sample/Elastic.Apm.StartupHook.Sample.csproj" />
+    <Project Path="test/startuphook/Elastic.Apm.StartupHook.Tests/Elastic.Apm.StartupHook.Tests.csproj" />
+  </Folder>
+  <Project Path=".github/.github.csproj" />
+  <Project Path="build/build.fsproj" />
+  <Project Path="docs/docs.csproj" />
+</Solution>

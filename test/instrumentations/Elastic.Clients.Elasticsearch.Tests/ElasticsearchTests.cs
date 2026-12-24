@@ -3,6 +3,7 @@
 // Elasticsearch B.V licenses this file to you under the Apache 2.0 License.
 // See the LICENSE file in the project root for more information
 
+using System.Reflection;
 using Elastic.Apm;
 using Elastic.Apm.Api;
 using Elastic.Apm.DiagnosticSource;
@@ -201,7 +202,10 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 		attributes.Should().Contain(new KeyValuePair<string, object>("elastic.transport.product.name", "elasticsearch-net"));
 
 		attributes.Should().ContainKey("elastic.transport.product.version");
-		attributes["elastic.transport.product.version"].Should().BeOfType<string>().Subject.Should().StartWith("8.12.0+");
+		// The client reports its own informational version, so read it rather than hard-code it.
+		var clientVersion = typeof(ElasticsearchClient).Assembly
+			.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
+		attributes["elastic.transport.product.version"].Should().BeOfType<string>().Subject.Should().Be(clientVersion);
 
 		attributes.Should().Contain(new KeyValuePair<string, object>("elastic.transport.attempted_nodes", 1));
 	}
@@ -259,11 +263,11 @@ public class ElasticsearchTests : IClassFixture<ElasticsearchTestFixture>
 	private async Task SearchDocumentAsync()
 	{
 		var response = await _client.SearchAsync<Tweet>(s => s
-			.Index("my-tweet-index")
+			.Indices("my-tweet-index")
 			.From(0)
 			.Size(1)
 			.Query(q => q
-				.Term(t => t.Id, 1)
+				.Term(t => t.Field(tweet => tweet.Id).Value(1))
 			)
 		);
 

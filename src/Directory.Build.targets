@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.targets', '$(MSBuildThisFileDirectory)../'))" />
   <!-- If a project contains a LICENSE_LOCAL file, this target concatenates the main LICENSE file with the project's LICENSE_LOCAL
    and outputs the concatenated string into a LICENSE file which will be included in the published NuGet package -->
   <Target Name="ConcatenateLicenseFiles" Condition="Exists('LICENSE_LOCAL')">
@@ -19,7 +20,12 @@
   <Target Name="AfterBuild">
     <CallTarget Targets="ConcatenateLicenseFiles" />
   </Target>
-  <Target Name="MyTarget" AfterTargets="MinVer">
+  <!--
+    MinVer skips itself in design-time builds (Visual Studio, IDEs), but AfterTargets still runs this target.
+    Without a MinVer version, AssemblyVersion would be "..0", and the generated AssemblyInfo.cs would then
+    fail a concurrent command line build with CS7034/CS7035. Only run when MinVer has produced a version.
+  -->
+  <Target Name="MyTarget" AfterTargets="MinVer" Condition="'$(MinVerMajor)' != '' AND '$(MinVerMinor)' != ''">
     <!--
     TODO: Remove this behavior when we bump to 2.x
     Currently our apm agent libraries are not versioned according to 

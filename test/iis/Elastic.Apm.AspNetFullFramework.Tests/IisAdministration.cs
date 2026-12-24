@@ -14,8 +14,6 @@ using System.Threading;
 using Elastic.Apm.Helpers;
 using Elastic.Apm.Logging;
 using Microsoft.Web.Administration;
-using Polly;
-using Polly.Retry;
 using static Elastic.Apm.AspNetFullFramework.Tests.Consts;
 using static Elastic.Apm.AspNetFullFramework.Tests.StateChangeConsts;
 
@@ -24,22 +22,31 @@ namespace Elastic.Apm.AspNetFullFramework.Tests
 	internal class IisAdministration
 	{
 		private readonly IApmLogger _logger;
-		private readonly RetryPolicy _policy;
+		private const int MaxRetries = 20;
+		private static readonly TimeSpan RetryDelay = TimeSpan.FromMilliseconds(500);
 		private static readonly DirectoryInfo SolutionRoot;
 		static IisAdministration() => SolutionRoot = FindSolutionRoot();
 
-		internal IisAdministration(IApmLogger logger)
-		{
+		internal IisAdministration(IApmLogger logger) =>
 			_logger = logger?.Scoped(nameof(IisAdministration));
-			_policy = Policy
-				.Handle<FileLoadException>()
-				.WaitAndRetry(
-					20,
-					(_, _) => TimeSpan.FromMilliseconds(500),
-					(exception, _, ctx) =>
-					{
-						_logger.Debug()?.LogException(exception, "Error commiting changes. retry {RetryCount}", ctx.Count);
-					});
+
+		// IIS configuration changes can fail with FileLoadException while the configuration file is still locked
+
+		private void Retry(Action action)
+		{
+			for (var attempt = 1; ; attempt++)
+			{
+				try
+				{
+					action();
+					return;
+				}
+				catch (FileLoadException exception) when (attempt <= MaxRetries)
+				{
+					_logger.Debug()?.LogException(exception, "Error commiting changes. retry {RetryCount}", attempt);
+					Thread.Sleep(RetryDelay);
+				}
+			}
 		}
 
 		internal void SetupSampleAppInCleanState(Dictionary<string, string> envVarsToSetForSampleAppPool,
@@ -52,7 +59,7 @@ namespace Elastic.Apm.AspNetFullFramework.Tests
 			_logger.Debug()?.Log("IIS applicationHost config before stopping and removing application pool:");
 			LogIisApplicationHostConfig();
 
-			_policy.Execute(() =>
+			Retry(() =>
 			{
 				using var serverManager = new ServerManager();
 				// AddSampleAppPool(serverManager, envVarsToSetForSampleAppPool, sampleAppShouldUseHighPrivilegedAccount, StartMode.AlwaysRunning);
@@ -69,14 +76,14 @@ namespace Elastic.Apm.AspNetFullFramework.Tests
 
 			LogAboutWorkerProcesses("Before stopping application pool");
 
-			_policy.Execute(() =>
+			Retry(() =>
 			{
 				using var serverManager = new ServerManager();
 				StopSampleAppPool(serverManager);
 				serverManager.CommitChanges();
 			});
 
-			_policy.Execute(() =>
+			Retry(() =>
 			{
 				using var serverManager = new ServerManager();
 				ChangeAppPoolStateTo(serverManager.ApplicationPools[SampleApp.AppPoolName], ObjectState.Started);
@@ -97,14 +104,14 @@ namespace Elastic.Apm.AspNetFullFramework.Tests
 
 			LogAboutWorkerProcesses("Before stopping application pool");
 
-			_policy.Execute(() =>
+			Retry(() =>
 			{
 				using var serverManager = new ServerManager();
 				StopSampleAppPool(serverManager);
 				serverManager.CommitChanges();
 			});
 
-			_policy.Execute(() =>
+			Retry(() =>
 			{
 				using var serverManager = new ServerManager();
 				ChangeAppPoolStateTo(serverManager.ApplicationPools[SampleApp.AppPoolName], ObjectState.Started);
@@ -188,7 +195,7 @@ namespace Elastic.Apm.AspNetFullFramework.Tests
 
 		internal void DisposeSampleApp()
 		{
-			_policy.Execute(() =>
+			Retry(() =>
 			{
 				using var serverManager = new ServerManager();
 				var existingAppPool = serverManager.ApplicationPools[SampleApp.AppPoolName];
@@ -216,7 +223,7 @@ namespace Elastic.Apm.AspNetFullFramework.Tests
 				serverManager.CommitChanges();
 			});
 
-			_policy.Execute(() =>
+			Retry(() =>
 			{
 				using var serverManager = new ServerManager();
 				StopSampleAppPool(serverManager);
@@ -405,7 +412,7 @@ namespace Elastic.Apm.AspNetFullFramework.Tests
 
 		private static DirectoryInfo FindSolutionRoot()
 		{
-			var solutionFileName = "ElasticApmAgent.sln";
+			var solutionFileName = "ElasticApmAgent.slnx";
 			var currentDirectory = Directory.GetCurrentDirectory();
 			var candidateDirectory = new DirectoryInfo(currentDirectory);
 			do

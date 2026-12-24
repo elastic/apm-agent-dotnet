@@ -3,6 +3,8 @@
     <TargetFrameworks>net462;net8.0</TargetFrameworks>
     <RootNamespace>Elastic.Apm.SqlClient.Tests</RootNamespace>
     <AssemblyName>Elastic.Apm.SqlClient.Tests</AssemblyName>
+    <!-- These tests intentionally exercise the legacy System.Data.SqlClient, which 4.9.x marks obsolete -->
+    <NoWarn>$(NoWarn);CS0618</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -32,4 +34,14 @@
     <Content Include="..\..\xunit.runner.json" Link="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' != 'net462'">
+    <!-- Microsoft.Data.SqlClient -> Azure.Identity 1.12.1 -> Microsoft.Identity.Client 4.76.0, which is deprecated for critical bugs -->
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="Microsoft.Identity.Client" />
+    <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(TargetFramework)' != 'net462' ">
+    <!-- System.Text.Json 10.0.0-10.0.10 has a high severity advisory; the newest SDK versions require a version in that range -->
+    <PackageReference Include="System.Text.Json" />
+  </ItemGroup>
 </Project>

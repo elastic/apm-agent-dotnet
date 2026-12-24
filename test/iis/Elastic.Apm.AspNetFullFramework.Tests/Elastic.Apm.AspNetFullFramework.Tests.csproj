@@ -11,7 +11,6 @@
     <PackageReference Include="AngleSharp.Io" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
     <PackageReference Include="Microsoft.Web.Administration" />
-    <PackageReference Include="Polly" />
     <PackageReference Include="System.IO.FileSystem.AccessControl" />
     <PackageReference Include="System.Net.Http" />
     <PackageReference Include="System.Text.RegularExpressions" />
