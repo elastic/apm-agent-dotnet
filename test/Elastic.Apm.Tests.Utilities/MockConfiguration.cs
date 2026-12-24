@@ -61,6 +61,7 @@ namespace Elastic.Apm.Tests.Utilities
 			string hostName = null,
 			// none is **not** the default value, but we don't want to query for cloud metadata in all tests
 			string cloudProvider = SupportedValues.CloudProviderNone,
+			string compressRequestBody = null,
 			string enabled = null,
 			string recording = null,
 			string serverUrl = null,
@@ -92,6 +93,7 @@ namespace Elastic.Apm.Tests.Utilities
 				ConfigurationOption.CaptureHeaders => captureHeaders,
 				ConfigurationOption.CentralConfig => centralConfig,
 				ConfigurationOption.CloudProvider => cloudProvider,
+				ConfigurationOption.CompressRequestBody => compressRequestBody,
 				ConfigurationOption.DisableMetrics => disableMetrics,
 				ConfigurationOption.Enabled => enabled,
 				ConfigurationOption.OpenTelemetryBridgeEnabled => openTelemetryBridgeEnabled,

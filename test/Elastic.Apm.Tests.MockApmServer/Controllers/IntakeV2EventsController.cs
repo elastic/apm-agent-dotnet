@@ -77,8 +77,12 @@ namespace Elastic.Apm.Tests.MockApmServer.Controllers
 			}
 
 			string requestBody;
-			using (var reader = new StreamReader(Request.Body, Encoding.UTF8))
-				requestBody = await reader.ReadToEndAsync();
+			using (var buffered = new MemoryStream())
+			{
+				await Request.Body.CopyToAsync(buffered);
+				buffered.Position = 0;
+				requestBody = IntakeRequestContent.ReadIntakeBody(buffered, Request.Headers.ContentEncoding == "gzip");
+			}
 
 			var numberOfParsedLines = 0;
 			using (var sr = new StringReader(requestBody))
