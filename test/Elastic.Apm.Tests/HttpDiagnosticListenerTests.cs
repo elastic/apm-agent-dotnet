@@ -976,6 +976,46 @@ namespace Elastic.Apm.Tests
 		}
 
 		/// <summary>
+		/// Baggage values are percent-encoded on outgoing requests, so decoded values with line
+		/// breaks or delimiters do not break the header (https://github.com/elastic/apm-agent-dotnet/issues/2829).
+		/// </summary>
+		[NetCoreAndNetFact]
+		public async Task OutgoingBaggageIsPercentEncoded()
+		{
+			var mockPayloadSender = new MockPayloadSender();
+			using var agent = new ApmAgent(new TestAgentComponents(payloadSender: mockPayloadSender));
+			var subscriber = new HttpDiagnosticsSubscriber();
+			using var httpClient = new HttpClient();
+
+			string baggageHeader = null;
+			using var localServer = LocalServer.Create(context => baggageHeader = context.Request.Headers["baggage"]);
+
+			using var activity = new Activity("baggage");
+			activity.AddBaggage("lineBreak", "line1\r\nline2");
+			activity.AddBaggage("delimiters", "a,b;c=d");
+			activity.AddBaggage("safe", "value-1.0");
+			activity.AddBaggage("allowed", "!#$&'()*+-./:<=>?@[]^_`{|}~");
+			activity.AddBaggage("percent", "100%");
+			activity.Start();
+
+			using (agent.Subscribe(subscriber))
+			{
+				await agent.Tracer.CaptureTransaction("TestTransaction", "TestType", async _ => await httpClient.GetAsync(localServer.Uri));
+			}
+
+			mockPayloadSender.WaitForSpans();
+			mockPayloadSender.FirstSpan.Context.Http.Should().NotBeNull();
+			baggageHeader.Split(',')
+				.Should()
+				.BeEquivalentTo(
+					"lineBreak=line1%0D%0Aline2",
+					"delimiters=a%2Cb%3Bc=d",
+					"safe=value-1.0",
+					"allowed=!#$&'()*+-./:<=>?@[]^_`{|}~",
+					"percent=100%25");
+		}
+
+		/// <summary>
 		/// Subscribes to diagnostic events then unsubscribes.
 		/// Makes sure unsubscribing worked.
 		/// </summary>
